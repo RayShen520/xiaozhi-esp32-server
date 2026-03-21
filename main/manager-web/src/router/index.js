@@ -196,6 +196,18 @@ const routes = [
       title: '功能配置'
     }
   },
+  // 新手引导页
+  {
+    path: '/onboarding',
+    name: 'Onboarding',
+    component: function () {
+      return import('../views/Onboarding.vue')
+    },
+    meta: {
+      requiresAuth: true,
+      title: '快速开始'
+    }
+  },
 ]
 const router = new VueRouter({
   base: process.env.VUE_APP_PUBLIC_PATH || '/',

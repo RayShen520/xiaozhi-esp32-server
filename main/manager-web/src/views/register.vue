@@ -326,6 +326,7 @@ export default {
 
       Api.user.register(registerData, ({ data }) => {
         showSuccess(this.$t('register.registerSuccess'))
+        localStorage.setItem('needsOnboarding', 'true')
         goToPage('/login')
       }, (err) => {
         showDanger(err.data.msg || this.$t('register.registerFailed'))

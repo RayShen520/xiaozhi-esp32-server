@@ -349,7 +349,12 @@ export default {
         ({ data }) => {
           showSuccess(this.$t('login.loginSuccess'));
           this.$store.commit("setToken", JSON.stringify(data.data));
-          goToPage("/home");
+          if (localStorage.getItem('needsOnboarding') === 'true') {
+            localStorage.removeItem('needsOnboarding')
+            goToPage('/onboarding')
+          } else {
+            goToPage("/home");
+          }
         },
         (err) => {
           // 直接使用后端返回的国际化消息
