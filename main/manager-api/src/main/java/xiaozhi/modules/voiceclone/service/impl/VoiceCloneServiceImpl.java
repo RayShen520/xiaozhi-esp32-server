@@ -168,7 +168,7 @@ public class VoiceCloneServiceImpl extends BaseServiceImpl<VoiceCloneDao, VoiceC
         if (entity.getUserId() != null) {
             dto.setUserName(sysUserService.getByUserId(entity.getUserId()).getUsername());
         }
-        
+
         // 确保trainStatus字段被正确设置，前端需要这个字段来判断是否为克隆音频
         dto.setTrainStatus(entity.getTrainStatus());
 
@@ -194,7 +194,8 @@ public class VoiceCloneServiceImpl extends BaseServiceImpl<VoiceCloneDao, VoiceC
         // 获取用户名称ID集合
         Set<Long> userIdList = entityList.stream().map(VoiceCloneEntity::getUserId).collect(Collectors.toSet());
         List<SysUserEntity> userList = sysUserDao.selectList(new QueryWrapper<SysUserEntity>().in("id", userIdList));
-        Map<Long, String> userMap = userList.stream().collect(Collectors.toMap(SysUserEntity::getId, SysUserEntity::getUsername));
+        Map<Long, String> userMap = userList.stream()
+                .collect(Collectors.toMap(SysUserEntity::getId, SysUserEntity::getUsername));
 
         // 转换每个实体为DTO
         for (VoiceCloneEntity entity : entityList) {
@@ -209,7 +210,7 @@ public class VoiceCloneServiceImpl extends BaseServiceImpl<VoiceCloneDao, VoiceC
             if (entity.getUserId() != null) {
                 dto.setUserName(userMap.get(entity.getUserId()));
             }
-            
+
             // 确保trainStatus字段被正确设置，前端需要这个字段来判断是否为克隆音频
             dto.setTrainStatus(entity.getTrainStatus());
 
@@ -290,6 +291,10 @@ public class VoiceCloneServiceImpl extends BaseServiceImpl<VoiceCloneDao, VoiceC
             }
             if (Constant.VOICE_CLONE_HUOSHAN_DOUBLE_STREAM.equals(type)) {
                 huoshanClone(config, entity);
+            } else {
+                entity.setTrainStatus(Constant.TrainStatus.TRAINED.getCode());
+                entity.setTrainError("");
+                baseDao.updateById(entity);
             }
         } catch (RenException re) {
             entity.setTrainStatus(3);

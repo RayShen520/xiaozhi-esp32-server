@@ -11,7 +11,11 @@ import org.springframework.stereotype.Service;
 
 import com.baomidou.mybatisplus.core.conditions.query.LambdaQueryWrapper;
 
+import java.io.File;
+import java.nio.file.Files;
+
 import lombok.AllArgsConstructor;
+import lombok.extern.slf4j.Slf4j;
 import xiaozhi.common.constant.Constant;
 import xiaozhi.common.exception.ErrorCode;
 import xiaozhi.common.exception.RenException;
@@ -43,6 +47,7 @@ import xiaozhi.modules.timbre.vo.TimbreDetailsVO;
 import xiaozhi.modules.voiceclone.entity.VoiceCloneEntity;
 import xiaozhi.modules.voiceclone.service.VoiceCloneService;
 
+@Slf4j
 @Service
 @AllArgsConstructor
 public class ConfigServiceImpl implements ConfigService {
@@ -109,7 +114,7 @@ public class ConfigServiceImpl implements ConfigService {
         // 检查是否为管理控制台请求
         String redisKey = RedisKeys.getTmpRegisterMacKey(macAddress);
         Object isAdminRequest = redisUtils.get(redisKey);
-        
+
         if (isAdminRequest != null && "true".equals(isAdminRequest)) {
             // 管理控制台请求，返回getConfig的结果
             redisUtils.delete(redisKey); // 使用后清理
@@ -144,6 +149,22 @@ public class ConfigServiceImpl implements ConfigService {
             VoiceCloneEntity voice_print = cloneVoiceService.selectById(agent.getTtsVoiceId());
             if (voice_print != null) {
                 voice = voice_print.getVoiceId();
+                // 对于本地 TTS（如 GPT-SoVITS），将音频 bytes 落盘到 temp 文件
+                // 使 ref_audio 指向真实的本地文件路径
+                if (voice_print.getVoice() != null && voice_print.getVoice().length > 0) {
+                    try {
+                        File voiceFile = new File(
+                                System.getProperty("java.io.tmpdir"),
+                                "voice_clone_" + voice_print.getId() + ".wav");
+                        if (!voiceFile.exists()) {
+                            Files.write(voiceFile.toPath(), voice_print.getVoice());
+                        }
+                        referenceAudio = voiceFile.getAbsolutePath();
+                        log.info("Voice clone ref_audio set to: {}", referenceAudio);
+                    } catch (Exception ex) {
+                        log.warn("Failed to save voice clone audio to temp file: {}", ex.getMessage());
+                    }
+                }
             }
         }
         // 构建返回数据
@@ -190,10 +211,11 @@ public class ConfigServiceImpl implements ConfigService {
             mcpEndpoint = mcpEndpoint.replace("/mcp/", "/call/");
             result.put("mcp_endpoint", mcpEndpoint);
         }
-        
+
         // 获取上下文源配置
         AgentContextProviderEntity contextProviderEntity = agentContextProviderService.getByAgentId(agent.getId());
-        if (contextProviderEntity != null && contextProviderEntity.getContextProviders() != null && !contextProviderEntity.getContextProviders().isEmpty()) {
+        if (contextProviderEntity != null && contextProviderEntity.getContextProviders() != null
+                && !contextProviderEntity.getContextProviders().isEmpty()) {
             result.put("context_providers", contextProviderEntity.getContextProviders());
         }
 
