@@ -1,0 +1,116 @@
+name: xiaozhi-dev
+
+services:
+  mysql:
+    image: mysql:latest
+    container_name: xiaozhi-dev-mysql
+    restart: unless-stopped
+    environment:
+      TZ: Asia/Shanghai
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-xiaozhi_esp32_server}
+      MYSQL_INITDB_ARGS: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    ports:
+      - "3306:3306"
+    volumes:
+      - ../../main/xiaozhi-server/mysql/data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:8.0
+    container_name: xiaozhi-dev-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  xiaozhi-core:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:server_latest
+    container_name: xiaozhi-dev-core
+    restart: unless-stopped
+    security_opt:
+      - seccomp:unconfined
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+    ports:
+      - "8000:8000"
+      - "8003:8003"
+    volumes:
+      - ../../main/xiaozhi-server/data:/opt/xiaozhi-esp32-server/data
+      - ../../main/xiaozhi-server/models/SenseVoiceSmall/model.pt:/opt/xiaozhi-esp32-server/models/SenseVoiceSmall/model.pt
+
+  manager:
+    image: ghcr.nju.edu.cn/xinnan-tech/xiaozhi-esp32-server:web_latest
+    container_name: xiaozhi-dev-manager
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    environment:
+      TZ: Asia/Shanghai
+      SPRING_DATASOURCE_DRUID_URL: jdbc:mysql://mysql:3306/${MYSQL_DATABASE:-xiaozhi_esp32_server}?useUnicode=true&characterEncoding=UTF-8&serverTimezone=Asia/Shanghai&nullCatalogMeansCurrent=true&connectTimeout=30000&socketTimeout=30000&autoReconnect=true&failOverReadOnly=false&maxReconnects=10
+      SPRING_DATASOURCE_DRUID_USERNAME: root
+      SPRING_DATASOURCE_DRUID_PASSWORD: ${MYSQL_ROOT_PASSWORD:-123456}
+      SPRING_DATA_REDIS_HOST: redis
+      SPRING_DATA_REDIS_PASSWORD: ${REDIS_PASSWORD:-}
+      SPRING_DATA_REDIS_PORT: 6379
+    ports:
+      - "8002:8002"
+    volumes:
+      - ../../main/xiaozhi-server/uploadfile:/uploadfile
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: xiaozhi-dev-ollama
+    restart: unless-stopped
+    profiles: ["engines"]
+    ports:
+      - "11434:11434"
+    volumes:
+      - ../../runtime/ollama:/root/.ollama
+
+  gpt-sovits:
+    image: python:3.10-slim
+    container_name: xiaozhi-dev-gpt-sovits
+    restart: unless-stopped
+    profiles: ["engines"]
+    working_dir: /app
+    command: >
+      sh -lc "python -V &&
+      if [ -f /app/api_v2.py ]; then
+        python /app/api_v2.py;
+      else
+        echo 'api_v2.py not found in /app, please set GPT_SOVITS_DIR correctly' && sleep infinity;
+      fi"
+    environment:
+      PYTHONUNBUFFERED: "1"
+      is_half: ${GPT_SOVITS_IS_HALF:-True}
+    ports:
+      - "9880:9880"
+    volumes:
+      - ${GPT_SOVITS_DIR:-../../../GPT-SoVITS-v2pro-20250604-nvidia50/GPT-SoVITS-v2pro-20250604-nvidia50}:/app
+
+# 用法：
+# 0) 建议先准备环境变量文件：
+#    copy infra/env/.env.dev.example infra/env/.env.dev
+#    然后使用 --env-file 方式启动，避免本机差异
+#    docker compose --env-file infra/env/.env.dev -f infra/compose/compose.dev.yml config
+# 1) 仅核心：docker compose -f infra/compose/compose.dev.yml up -d mysql redis xiaozhi-core manager
+# 2) 带引擎：docker compose -f infra/compose/compose.dev.yml --profile engines up -d
+# 3) 如果 GPT-SoVITS 不在默认目录：
+#    set GPT_SOVITS_DIR=D:/Ray/GPT-SoVITS-v2pro-20250604-nvidia50/GPT-SoVITS-v2pro-20250604-nvidia50

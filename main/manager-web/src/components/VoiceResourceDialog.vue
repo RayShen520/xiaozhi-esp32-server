@@ -119,7 +119,11 @@ export default {
     fetchPlatformList() {
       Api.voiceResource.getTtsPlatformList((res) => {
         if (res.data.code === 0) {
-          this.platformList = res.data.data;
+          this.platformList = res.data.data || [];
+          if (!this.form.modelId && this.platformList.length > 0) {
+            const preferred = this.platformList.find(item => item.id === 'TTS_GPT_SOVITS_V2');
+            this.form.modelId = (preferred || this.platformList[0]).id;
+          }
         }
       });
     },

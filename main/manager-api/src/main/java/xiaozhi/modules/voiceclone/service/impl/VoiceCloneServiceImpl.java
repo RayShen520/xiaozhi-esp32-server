@@ -1,11 +1,20 @@
 package xiaozhi.modules.voiceclone.service.impl;
 
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
 import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.util.*;
 import java.util.stream.Collectors;
+
+import javax.sound.sampled.AudioFileFormat;
+import javax.sound.sampled.AudioFormat;
+import javax.sound.sampled.AudioInputStream;
+import javax.sound.sampled.AudioSystem;
+import javax.sound.sampled.UnsupportedAudioFileException;
 
 import org.apache.commons.lang3.StringUtils;
 import org.springframework.stereotype.Service;
@@ -233,7 +242,7 @@ public class VoiceCloneServiceImpl extends BaseServiceImpl<VoiceCloneDao, VoiceC
         }
 
         // 读取音频文件并转为字节数组
-        byte[] voiceData = voiceFile.getBytes();
+        byte[] voiceData = preprocessVoiceData(voiceFile.getBytes());
 
         // 更新voice字段
         entity.setVoice(voiceData);
@@ -242,6 +251,78 @@ public class VoiceCloneServiceImpl extends BaseServiceImpl<VoiceCloneDao, VoiceC
 
         // 保存到数据库
         baseDao.updateById(entity);
+    }
+
+    private byte[] preprocessVoiceData(byte[] voiceData) {
+        try {
+            return normalizeAudioToWav(voiceData);
+        } catch (Exception e) {
+            log.warn("voice clone upload preprocess failed, fallback to original audio: {}", e.getMessage());
+            return voiceData;
+        }
+    }
+
+    private byte[] normalizeAudioToWav(byte[] audioData) throws UnsupportedAudioFileException, IOException {
+        try (AudioInputStream sourceStream = AudioSystem.getAudioInputStream(new ByteArrayInputStream(audioData))) {
+            AudioFormat sourceFormat = sourceStream.getFormat();
+            AudioFormat pcmFormat = new AudioFormat(
+                    AudioFormat.Encoding.PCM_SIGNED,
+                    sourceFormat.getSampleRate(),
+                    16,
+                    sourceFormat.getChannels(),
+                    sourceFormat.getChannels() * 2,
+                    sourceFormat.getSampleRate(),
+                    false);
+
+            try (AudioInputStream pcmStream = AudioSystem.getAudioInputStream(pcmFormat, sourceStream)) {
+                byte[] pcmBytes = pcmStream.readAllBytes();
+                if (pcmBytes.length < 2) {
+                    return audioData;
+                }
+
+                int peak = 0;
+                for (int index = 0; index + 1 < pcmBytes.length; index += 2) {
+                    int sample = (short) (((pcmBytes[index + 1] & 0xff) << 8) | (pcmBytes[index] & 0xff));
+                    int absSample = Math.abs(sample);
+                    if (absSample > peak) {
+                        peak = absSample;
+                    }
+                }
+
+                if (peak == 0) {
+                    return audioData;
+                }
+
+                int targetPeak = (int) (Short.MAX_VALUE * 0.92);
+                if (peak >= targetPeak) {
+                    return audioData;
+                }
+
+                double gain = (double) targetPeak / peak;
+                gain = Math.min(gain, 4.0);
+
+                for (int index = 0; index + 1 < pcmBytes.length; index += 2) {
+                    int sample = (short) (((pcmBytes[index + 1] & 0xff) << 8) | (pcmBytes[index] & 0xff));
+                    int boosted = (int) Math.round(sample * gain);
+                    if (boosted > Short.MAX_VALUE) {
+                        boosted = Short.MAX_VALUE;
+                    } else if (boosted < Short.MIN_VALUE) {
+                        boosted = Short.MIN_VALUE;
+                    }
+
+                    pcmBytes[index] = (byte) (boosted & 0xff);
+                    pcmBytes[index + 1] = (byte) ((boosted >> 8) & 0xff);
+                }
+
+                try (ByteArrayInputStream byteArrayInputStream = new ByteArrayInputStream(pcmBytes);
+                        AudioInputStream outputStream = new AudioInputStream(byteArrayInputStream, pcmFormat,
+                                pcmBytes.length / pcmFormat.getFrameSize());
+                        ByteArrayOutputStream wavOutput = new ByteArrayOutputStream()) {
+                    AudioSystem.write(outputStream, AudioFileFormat.Type.WAVE, wavOutput);
+                    return wavOutput.toByteArray();
+                }
+            }
+        }
     }
 
     @Override
