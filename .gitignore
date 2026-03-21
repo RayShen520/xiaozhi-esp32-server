@@ -14,6 +14,10 @@ develop-eggs/
 dist/
 downloads/
 eggs/
+logs/
+scripts/.tmp-sm2/
+scripts/_*.py
+main/xiaozhi-server/config/assets/wakeup_words/*.wav
 .eggs/
 lib/
 lib64/
