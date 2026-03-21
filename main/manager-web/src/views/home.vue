@@ -25,6 +25,10 @@
                 <i class="el-icon-right" @click="showAddDialog" style="font-size: 20px;color: #fff;" />
               </div>
             </div>
+            <div class="quick-start-btn">
+              <div class="start-icon">⚡</div>
+              <div class="start-text" @click="goToOnboarding">快速开始</div>
+            </div>
           </div>
         </div>
         <div class="device-list-container">
@@ -111,6 +115,10 @@ export default {
     goToRoleConfig() {
       // 点击配置角色后跳转到角色配置页
       this.$router.push('/role-config')
+    },
+    goToOnboarding() {
+      // 快速开始 - 进入引导页面
+      this.$router.push('/onboarding')
     },
     handleWisdomBodyAdded(res) {
       this.fetchAgentList();
@@ -296,6 +304,36 @@ export default {
     display: flex;
     justify-content: center;
     align-items: center;
+  }
+}
+
+.quick-start-btn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: 75px;
+  margin-top: 12px;
+  cursor: pointer;
+  padding: 8px 16px;
+  border-radius: 20px;
+  background: rgba(87, 120, 255, 0.1);
+  border: 1px solid rgba(87, 120, 255, 0.3);
+  transition: all 0.2s;
+
+  &:hover {
+    background: rgba(87, 120, 255, 0.15);
+    border-color: rgba(87, 120, 255, 0.6);
+    transform: translateX(2px);
+  }
+
+  .start-icon {
+    font-size: 16px;
+  }
+
+  .start-text {
+    color: #5778ff;
+    font-size: 13px;
+    font-weight: 500;
   }
 }
 
