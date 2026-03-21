@@ -156,9 +156,7 @@ public class ConfigServiceImpl implements ConfigService {
                         File voiceFile = new File(
                                 System.getProperty("java.io.tmpdir"),
                                 "voice_clone_" + voice_print.getId() + ".wav");
-                        if (!voiceFile.exists()) {
-                            Files.write(voiceFile.toPath(), voice_print.getVoice());
-                        }
+                        Files.write(voiceFile.toPath(), voice_print.getVoice());
                         referenceAudio = voiceFile.getAbsolutePath();
                         log.info("Voice clone ref_audio set to: {}", referenceAudio);
                     } catch (Exception ex) {
