@@ -104,46 +104,9 @@
         </div>
       </transition>
 
-      <!-- ── Step 2: 绑定设备 ── -->
+      <!-- ── Step 2: 个性设置 ── -->
       <transition name="fade" mode="out-in">
         <div v-if="currentStep === 2" key="s2" class="step-panel">
-          <div class="step-icon">📡</div>
-          <h2 class="step-title">输入设备验证码</h2>
-          <p class="step-desc">开机后设备会播报 6 位数字<br />请在 3 分钟内输入</p>
-          <div class="code-inputs">
-            <input
-              v-for="i in 6"
-              :key="i"
-              :ref="'code' + i"
-              v-model="codeArr[i - 1]"
-              class="code-box"
-              maxlength="1"
-              type="text"
-              inputmode="numeric"
-              autocomplete="off"
-              @input="onCodeInput(i)"
-              @keydown.delete="onCodeDelete(i)"
-              @paste.prevent="onCodePaste($event)"
-            />
-          </div>
-          <p v-if="bindError" class="error-text">{{ bindError }}</p>
-          <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep2">
-            验证并绑定
-          </el-button>
-          <el-button class="btn-skip" @click="skipStep">暂不添加设备，继续配置</el-button>
-          <el-collapse class="hint-collapse">
-            <el-collapse-item title="没看到验证码？">
-              <p>1. 确认设备已接通电源并连接 Wi-Fi</p>
-              <p>2. 设备开机后会自动语音播报验证码</p>
-              <p>3. 没有声音请重启设备后再试</p>
-            </el-collapse-item>
-          </el-collapse>
-        </div>
-      </transition>
-
-      <!-- ── Step 3: 个性设置 ── -->
-      <transition name="fade" mode="out-in">
-        <div v-if="currentStep === 3" key="s3" class="step-panel">
           <div class="step-icon">👤</div>
           <h2 class="step-title">告诉 TA 你是谁</h2>
           <p class="step-desc">全部选填，TA 会根据这些调整说话方式</p>
@@ -232,19 +195,19 @@
             </div>
           </div>
 
-          <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep3">
-            下一步
+          <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep2">
+            保存并下一步
           </el-button>
-          <el-button class="btn-skip" @click="skipStep">跳过</el-button>
+          <el-button class="btn-skip" @click="skipStep">跳过人设，下一步</el-button>
         </div>
       </transition>
 
-      <!-- ── Step 4: 选音色 ── -->
+      <!-- ── Step 3: 选音色 ── -->
       <transition name="fade" mode="out-in">
-        <div v-if="currentStep === 4" key="s4" class="step-panel">
+        <div v-if="currentStep === 3" key="s3" class="step-panel">
           <div class="step-icon">🎙️</div>
           <h2 class="step-title">选一个声音</h2>
-          <p class="step-desc">你也可以之后上传自己的声音做克隆</p>
+          <p class="step-desc">不选也可以，系统会保持当前或默认声音</p>
 
           <div class="voice-config-header">
             <span class="voice-config-title">语音配置</span>
@@ -287,16 +250,47 @@
             </div>
           </div>
 
-          <el-button
-            type="primary"
-            class="btn-next"
-            :loading="loading"
-            :disabled="!selectedVoice"
-            @click="handleStep4"
-          >
-            使用选中音色
+          <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep3">
+            保存并下一步
           </el-button>
-          <el-button class="btn-skip" @click="skipStep">跳过（使用默认）</el-button>
+          <el-button class="btn-skip" @click="skipStep">保持当前声音，下一步</el-button>
+        </div>
+      </transition>
+
+      <!-- ── Step 4: 绑定设备（可选） ── -->
+      <transition name="fade" mode="out-in">
+        <div v-if="currentStep === 4" key="s4" class="step-panel">
+          <div class="step-icon">📡</div>
+          <h2 class="step-title">最后一步：绑定设备（可选）</h2>
+          <p class="step-desc">开机后设备会播报 6 位数字<br />你也可以先跳过，稍后再绑定</p>
+          <div class="code-inputs">
+            <input
+              v-for="i in 6"
+              :key="i"
+              :ref="'code' + i"
+              v-model="codeArr[i - 1]"
+              class="code-box"
+              maxlength="1"
+              type="text"
+              inputmode="numeric"
+              autocomplete="off"
+              @input="onCodeInput(i)"
+              @keydown.delete="onCodeDelete(i)"
+              @paste.prevent="onCodePaste($event)"
+            />
+          </div>
+          <p v-if="bindError" class="error-text">{{ bindError }}</p>
+          <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep4">
+            验证并绑定
+          </el-button>
+          <el-button class="btn-skip" @click="skipStep">暂不绑定，完成设置</el-button>
+          <el-collapse class="hint-collapse">
+            <el-collapse-item title="没看到验证码？">
+              <p>1. 确认设备已接通电源并连接 Wi-Fi</p>
+              <p>2. 设备开机后会自动语音播报验证码</p>
+              <p>3. 没有声音请重启设备后再试</p>
+            </el-collapse-item>
+          </el-collapse>
         </div>
       </transition>
 
@@ -317,7 +311,7 @@
             </div>
             <div class="summary-row">
               <span class="s-label">音色</span>
-              <span class="s-value">{{ selectedVoice ? getVoiceDisplayName(selectedVoice) : '默认' }}</span>
+              <span class="s-value">{{ selectedVoice ? getVoiceDisplayName(selectedVoice) : '保持当前/默认' }}</span>
             </div>
           </div>
           <el-button type="primary" class="btn-next" @click="goHome">进入控制台</el-button>
@@ -544,41 +538,12 @@ export default {
         this.currentStep = 1
         return
       }
-      const code = this.codeArr.join('')
-      if (code.length < 6) {
-        this.bindError = '请输入完整的 6 位验证码'
-        return
-      }
-      this.loading = true
-      this.bindError = ''
-      Api.device.bindDevice(this.agentId, code, ({ data }) => {
-        this.loading = false
-        if (data.code === 0) {
-          this.deviceBound = true
-          this.currentStep = 3
-        } else {
-          this.bindError = data.msg || '验证码不正确，请重试'
-        }
-      })
-    },
-
-    // ── Step 3 ──
-    toggleHobby(h) {
-      const idx = this.persona.hobbies.indexOf(h)
-      if (idx === -1) {
-        this.persona.hobbies.push(h)
-      } else {
-        this.persona.hobbies.splice(idx, 1)
-      }
-    },
-
-    handleStep3() {
       const p = this.persona
       const hasAnything = p.nickname || p.gender || p.age || p.zodiac || p.mbti ||
         p.job || p.hobbies.length || p.style || p.note
 
       if (!hasAnything || !this.agentId) {
-        this.currentStep = 4
+        this.currentStep = 3
         return
       }
 
@@ -614,6 +579,40 @@ export default {
           Api.agent.updateAgentConfig(this.agentId, {
             ...cfg,
             systemPrompt: newPrompt
+          }, () => {
+            this.loading = false
+            this.currentStep = 3
+          })
+        } else {
+          this.loading = false
+          this.currentStep = 3
+        }
+      })
+    },
+
+    // ── Step 3 ──
+    toggleHobby(h) {
+      const idx = this.persona.hobbies.indexOf(h)
+      if (idx === -1) {
+        this.persona.hobbies.push(h)
+      } else {
+        this.persona.hobbies.splice(idx, 1)
+      }
+    },
+
+    handleStep3() {
+      if (!this.agentId || !this.selectedVoice) {
+        this.currentStep = 4
+        return
+      }
+      this.loading = true
+      Api.agent.getDeviceConfig(this.agentId, ({ data }) => {
+        if (data.code === 0) {
+          const cfg = data.data || {}
+          Api.agent.updateAgentConfig(this.agentId, {
+            ...cfg,
+            ttsModelId: this.selectedTtsModelId,
+            ttsVoiceId: this.getVoiceId(this.selectedVoice)
           }, () => {
             this.loading = false
             this.currentStep = 4
@@ -664,9 +663,6 @@ export default {
 
     applyVoiceList(list) {
       this.voiceList = (list || []).map((item, index) => this.normalizeVoiceItem(item, index))
-      if (this.voiceList.length > 0) {
-        this.selectedVoice = this.voiceList[0]
-      }
     },
 
     extractVoiceArray(res) {
@@ -735,25 +731,25 @@ export default {
     },
 
     handleStep4() {
-      if (!this.selectedVoice || !this.agentId) {
-        this.currentStep = 5
+      if (!this.agentId) {
+        this.$message.warning('请先选择或创建伙伴')
+        this.currentStep = 1
+        return
+      }
+      const code = this.codeArr.join('')
+      if (code.length < 6) {
+        this.bindError = '请输入完整的 6 位验证码'
         return
       }
       this.loading = true
-      Api.agent.getDeviceConfig(this.agentId, ({ data }) => {
+      this.bindError = ''
+      Api.device.bindDevice(this.agentId, code, ({ data }) => {
+        this.loading = false
         if (data.code === 0) {
-          const cfg = data.data || {}
-          Api.agent.updateAgentConfig(this.agentId, {
-            ...cfg,
-            ttsModelId: this.selectedTtsModelId,
-            ttsVoiceId: this.getVoiceId(this.selectedVoice)
-          }, () => {
-            this.loading = false
-            this.currentStep = 5
-          })
-        } else {
-          this.loading = false
+          this.deviceBound = true
           this.currentStep = 5
+        } else {
+          this.bindError = data.msg || '验证码不正确，请重试'
         }
       })
     },
@@ -761,8 +757,6 @@ export default {
     // ── 跳过 ──
     skipStep() {
       if (this.currentStep === 2) {
-        this.bindError = ''
-        this.codeArr = ['', '', '', '', '', '']
         this.currentStep = 3
         return
       }
@@ -771,6 +765,8 @@ export default {
         return
       }
       if (this.currentStep === 4) {
+        this.bindError = ''
+        this.codeArr = ['', '', '', '', '', '']
         this.currentStep = 5
         return
       }
