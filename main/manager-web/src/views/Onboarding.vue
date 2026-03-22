@@ -7,7 +7,7 @@
         <span class="brand">小智</span>
       </div>
       <div class="header-right">
-        <span class="step-badge">{{ currentStep }} / 5</span>
+        <span class="step-badge">{{ displayStepCurrent }} / {{ displayStepTotal }}</span>
         <div class="account-pill">
           <img src="@/assets/home/avatar.png" alt="avatar" class="account-avatar" />
           <div class="account-meta">
@@ -20,7 +20,7 @@
 
     <!-- 进度条 -->
     <div class="progress-track">
-      <div class="progress-fill" :style="{ width: (currentStep / 5 * 100) + '%' }"></div>
+      <div class="progress-fill" :style="{ width: progressPercent + '%' }"></div>
     </div>
 
     <!-- 步骤内容区 -->
@@ -40,14 +40,14 @@
             <div class="mode-grid">
               <div class="mode-card" @click="selectMode = 'new'">
                 <div class="mode-icon">✨</div>
-                <div class="mode-title">创建新伙伴</div>
-                <div class="mode-subtitle">快速创建一个新的 AI 伙伴</div>
+                <div class="mode-title">第一次创建娃娃</div>
+                <div class="mode-subtitle">从 0 开始建立你的专属 AI 娃娃</div>
               </div>
               
               <div class="mode-card" @click="loadExistingAgents">
                 <div class="mode-icon">⚙️</div>
-                <div class="mode-title">选择现有伙伴</div>
-                <div class="mode-subtitle">继续配置你已有的 AI 伙伴</div>
+                <div class="mode-title">继续培养我的娃娃</div>
+                <div class="mode-subtitle">继续调整已有娃娃的人设、声音和设备</div>
               </div>
             </div>
           </div>
@@ -92,7 +92,6 @@
                 <div class="agent-avatar">🤖</div>
                 <div class="agent-meta">
                   <div class="agent-name">{{ agent.agentName || agent.name || '未命名伙伴' }}</div>
-                  <div class="agent-id">ID: {{ agent.id || agent.agentId }}</div>
                   <div class="agent-status-row">
                     <span class="agent-status" :class="agent.deviceCount > 0 ? 'bound' : 'unbound'">
                       {{ agent.deviceCount > 0 ? `已绑定 ${agent.deviceCount} 台设备` : '未绑定设备' }}
@@ -122,25 +121,28 @@
             <p class="step-desc">这个娃娃已经绑定过设备，你可以直接修改配置，也可以补充绑定新设备</p>
 
             <div class="existing-summary-card">
-              <div class="summary-main">{{ agentName }}</div>
-              <div class="summary-sub">{{ existingFlowSummary }}</div>
+              <div class="summary-emoji">🤖</div>
+              <div class="summary-text">
+                <div class="summary-main">{{ agentName }}</div>
+                <div class="summary-sub">{{ existingFlowSummary }}</div>
+              </div>
             </div>
 
             <div class="action-grid">
               <div class="action-card" @click="startExistingAction('persona')">
                 <div class="action-icon">👤</div>
-                <div class="action-title">调整人设</div>
-                <div class="action-desc">修改昵称、风格和陪伴偏好</div>
+                <div class="action-title">让娃娃更懂你</div>
+                <div class="action-desc">调整昵称、性格和陪伴偏好</div>
               </div>
               <div class="action-card" @click="startExistingAction('voice')">
                 <div class="action-icon">🎙️</div>
-                <div class="action-title">调整声音</div>
-                <div class="action-desc">更换现在的说话声音</div>
+                <div class="action-title">换一个喜欢的声音</div>
+                <div class="action-desc">让娃娃用更贴近你的声音陪伴你</div>
               </div>
               <div class="action-card" @click="startExistingAction('bind')">
                 <div class="action-icon">📡</div>
-                <div class="action-title">绑定新设备</div>
-                <div class="action-desc">给娃娃补充新的现实入口</div>
+                <div class="action-title">把娃娃带到现实里</div>
+                <div class="action-desc">补充绑定新的设备入口</div>
               </div>
             </div>
 
@@ -348,10 +350,11 @@
       <transition name="fade" mode="out-in">
         <div v-if="currentStep === 5" key="s5" class="step-panel done-panel">
           <div class="step-icon done-bounce">🎉</div>
-          <p class="step-kicker">第 5 步 · 开始陪伴</p>
-          <h2 class="step-title">你的 AI 娃娃已准备好陪伴你</h2>
-          <p class="step-desc">从今天开始，TA 会在每次对话中慢慢成长</p>
-          <div class="growth-tip">成长进度：已完成 {{ getSetupProgressText() }} 个核心设置项</div>
+          <p class="step-kicker">{{ completionKicker }}</p>
+          <h2 class="step-title">{{ completionTitle }}</h2>
+          <p class="step-desc">{{ completionDesc }}</p>
+          <div v-if="!isExistingQuickEditFlow" class="growth-tip">成长进度：已完成 {{ getSetupProgressText() }} 个核心设置项</div>
+          <div v-else class="growth-tip">本次修改已保存，你可以继续回到控制台调整其他内容。</div>
           <div class="summary-card">
             <div class="summary-row">
               <span class="s-label">智能体名称</span>
@@ -365,8 +368,12 @@
               <span class="s-label">音色</span>
               <span class="s-value">{{ selectedVoice ? getVoiceDisplayName(selectedVoice) : '保持当前/默认' }}</span>
             </div>
+            <div v-if="isExistingQuickEditFlow" class="summary-row">
+              <span class="s-label">本次操作</span>
+              <span class="s-value">{{ existingActionLabel }}</span>
+            </div>
           </div>
-          <el-button type="primary" class="btn-next" @click="goHome">开始陪伴对话</el-button>
+          <el-button type="primary" class="btn-next" @click="goHome">{{ completionButtonText }}</el-button>
         </div>
       </transition>
 
@@ -386,18 +393,103 @@ export default {
       return String(this.selectedExistingAgent || '').trim().length > 0
     },
 
+    currentAgentDeviceCount() {
+      const selected = this.existingAgents.find((agent) => String(agent.id || agent.agentId || '') === String(this.agentId || ''))
+      return selected && selected.deviceCount ? selected.deviceCount : 0
+    },
+
+    isExistingQuickEditFlow() {
+      return this.userFlowType === 'existing' && ['persona', 'voice', 'bind'].includes(this.selectedAction)
+    },
+
+    displayStepTotal() {
+      if (this.userFlowType === 'existing' && this.selectedAction === 'persona') {
+        return 3
+      }
+      if (this.userFlowType === 'existing' && this.selectedAction === 'voice') {
+        return 3
+      }
+      if (this.userFlowType === 'existing' && this.selectedAction === 'bind') {
+        return 4
+      }
+      if (this.userFlowType === 'existing' && this.showExistingActionStep) {
+        return 3
+      }
+      return 5
+    },
+
+    displayStepCurrent() {
+      if (this.userFlowType === 'existing' && this.selectedAction === 'persona') {
+        return this.currentStep === 5 ? 3 : Math.min(this.currentStep, 2)
+      }
+      if (this.userFlowType === 'existing' && this.selectedAction === 'voice') {
+        if (this.currentStep === 3) return 2
+        if (this.currentStep === 5) return 3
+      }
+      if (this.userFlowType === 'existing' && this.selectedAction === 'bind') {
+        if (this.currentStep === 4) return 3
+        if (this.currentStep === 5) return 4
+      }
+      if (this.userFlowType === 'existing' && this.showExistingActionStep) {
+        return 2
+      }
+      return Math.min(this.currentStep, this.displayStepTotal)
+    },
+
+    progressPercent() {
+      return (this.displayStepCurrent / this.displayStepTotal) * 100
+    },
+
+    existingActionLabel() {
+      const map = {
+        persona: '已更新娃娃人设',
+        voice: '已更新娃娃声音',
+        bind: '已完成设备连接'
+      }
+      return map[this.selectedAction] || '已完成本次调整'
+    },
+
+    completionKicker() {
+      return this.isExistingQuickEditFlow ? '调整完成 · 已保存' : '第 5 步 · 开始陪伴'
+    },
+
+    completionTitle() {
+      return this.isExistingQuickEditFlow ? '你的修改已经保存好了' : '你的 AI 娃娃已准备好陪伴你'
+    },
+
+    completionDesc() {
+      return this.isExistingQuickEditFlow
+        ? '这次调整已经生效，你可以继续去控制台完善其他设置'
+        : '从今天开始，TA 会在每次对话中慢慢成长'
+    },
+
+    completionButtonText() {
+      return this.isExistingQuickEditFlow ? '返回控制台' : '开始陪伴对话'
+    },
+
     existingFlowSummary() {
       if (!this.agentId) {
         return '你可以直接修改现有人设、声音，或补充绑定新设备'
       }
       const selected = this.existingAgents.find((agent) => String(agent.id || agent.agentId || '') === String(this.agentId))
       const deviceCount = selected && selected.deviceCount ? selected.deviceCount : 0
-      const voiceName = this.currentAgentConfig && this.currentAgentConfig.ttsVoiceId
-        ? this.currentAgentConfig.ttsVoiceId
-        : '当前/默认声音'
-      return deviceCount > 0
-        ? `当前已绑定 ${deviceCount} 台设备，当前音色：${voiceName}`
-        : '当前还没有绑定设备，建议完成设定后再连接设备'
+      // 尝试从 voiceList 中匹配友好名称
+      let voiceLabel = ''
+      if (this.currentAgentConfig && this.currentAgentConfig.ttsVoiceId) {
+        const rawId = String(this.currentAgentConfig.ttsVoiceId)
+        const matched = this.voiceList.find((v) => String(this.getVoiceId(v)) === rawId)
+        voiceLabel = matched ? this.getVoiceDisplayName(matched) : rawId
+      }
+      const parts = []
+      if (deviceCount > 0) {
+        parts.push(`已绑定 ${deviceCount} 台设备`)
+      } else {
+        parts.push('暂未绑定设备')
+      }
+      if (voiceLabel) {
+        parts.push(`声音：${voiceLabel}`)
+      }
+      return parts.join(' · ')
     },
 
     displayUsername() {
@@ -1469,12 +1561,26 @@ export default {
   border-radius: 16px;
   padding: 16px 18px;
   margin: 4px 0 18px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  .summary-emoji {
+    font-size: 36px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+
+  .summary-text {
+    flex: 1;
+    min-width: 0;
+  }
 
   .summary-main {
     font-size: 18px;
     font-weight: 700;
     color: #2a3656;
-    margin-bottom: 6px;
+    margin-bottom: 4px;
   }
 
   .summary-sub {
