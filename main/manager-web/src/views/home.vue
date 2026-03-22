@@ -17,12 +17,12 @@
               let's have a wonderful day!
             </div>
             <div class="add-device-btn">
-              <div class="left-add" @click="showAddDialog">
+              <div class="left-add" @click="goToOnboarding">
                 {{ $t('home.addAgent') }}
               </div>
               <div style="width: 23px;height: 13px;background: #5778ff;margin-left: -10px;" />
               <div class="right-add">
-                <i class="el-icon-right" @click="showAddDialog" style="font-size: 20px;color: #fff;" />
+                <i class="el-icon-right" @click="goToOnboarding" style="font-size: 20px;color: #fff;" />
               </div>
             </div>
             <div class="quick-start-btn">
