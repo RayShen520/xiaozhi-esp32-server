@@ -33,8 +33,9 @@
           
           <!-- 模式选择 -->
           <div v-if="!selectMode" class="mode-selector">
-            <h2 class="step-title">先选择是否新建智能体</h2>
-            <p class="step-desc">你可以新建一个，也可以继续配置已有伙伴</p>
+            <p class="step-kicker">第 1 步 · 遇见你的娃娃</p>
+            <h2 class="step-title">先选择你的 AI 娃娃</h2>
+            <p class="step-desc">新建一个陪伴娃娃，或继续培养已有娃娃</p>
             
             <div class="mode-grid">
               <div class="mode-card" @click="selectMode = 'new'">
@@ -53,8 +54,9 @@
 
           <!-- 创建新 Agent -->
           <div v-else-if="selectMode === 'new'" class="mode-detail-panel">
-            <h2 class="step-title">给 TA 取个名字</h2>
-            <p class="step-desc">这是你的专属 AI 伙伴，名字可以随时改</p>
+            <p class="step-kicker">第 1 步 · 新建娃娃</p>
+            <h2 class="step-title">给你的娃娃取个名字</h2>
+            <p class="step-desc">这是你们关系的起点，后续随时可以修改</p>
             <el-input
               v-model="agentName"
               placeholder="小智"
@@ -73,8 +75,9 @@
 
           <!-- 选择现有 Agent -->
           <div v-else-if="selectMode === 'existing'" class="mode-detail-panel">
-            <h2 class="step-title">选择要配置的伙伴</h2>
-            <p class="step-desc">为现有伙伴配置设备和人设</p>
+            <p class="step-kicker">第 1 步 · 继续成长</p>
+            <h2 class="step-title">选择要继续培养的娃娃</h2>
+            <p class="step-desc">你正在进入已有娃娃的成长配置</p>
             <div v-if="existingAgents.length === 0" class="empty-state">
               <p style="color: #999;">暂无现有伙伴</p>
             </div>
@@ -90,6 +93,11 @@
                 <div class="agent-meta">
                   <div class="agent-name">{{ agent.agentName || agent.name || '未命名伙伴' }}</div>
                   <div class="agent-id">ID: {{ agent.id || agent.agentId }}</div>
+                  <div class="agent-status-row">
+                    <span class="agent-status" :class="agent.deviceCount > 0 ? 'bound' : 'unbound'">
+                      {{ agent.deviceCount > 0 ? `已绑定 ${agent.deviceCount} 台设备` : '未绑定设备' }}
+                    </span>
+                  </div>
                 </div>
                 <span class="agent-check" :class="{ active: isAgentSelected(agent) }"></span>
               </div>
@@ -107,14 +115,49 @@
       <!-- ── Step 2: 个性设置 ── -->
       <transition name="fade" mode="out-in">
         <div v-if="currentStep === 2" key="s2" class="step-panel">
+          <template v-if="showExistingActionStep">
+            <div class="step-icon">🧸</div>
+            <p class="step-kicker">第 2 步 · 继续培养</p>
+            <h2 class="step-title">你想先调整哪一部分？</h2>
+            <p class="step-desc">这个娃娃已经绑定过设备，你可以直接修改配置，也可以补充绑定新设备</p>
+
+            <div class="existing-summary-card">
+              <div class="summary-main">{{ agentName }}</div>
+              <div class="summary-sub">{{ existingFlowSummary }}</div>
+            </div>
+
+            <div class="action-grid">
+              <div class="action-card" @click="startExistingAction('persona')">
+                <div class="action-icon">👤</div>
+                <div class="action-title">调整人设</div>
+                <div class="action-desc">修改昵称、风格和陪伴偏好</div>
+              </div>
+              <div class="action-card" @click="startExistingAction('voice')">
+                <div class="action-icon">🎙️</div>
+                <div class="action-title">调整声音</div>
+                <div class="action-desc">更换现在的说话声音</div>
+              </div>
+              <div class="action-card" @click="startExistingAction('bind')">
+                <div class="action-icon">📡</div>
+                <div class="action-title">绑定新设备</div>
+                <div class="action-desc">给娃娃补充新的现实入口</div>
+              </div>
+            </div>
+
+            <el-button class="btn-skip" @click="goHome">先回控制台</el-button>
+          </template>
+
+          <template v-else>
           <div class="step-icon">👤</div>
-          <h2 class="step-title">告诉 TA 你是谁</h2>
-          <p class="step-desc">全部选填，TA 会根据这些调整说话方式</p>
+          <p class="step-kicker">第 2 步 · 让娃娃认识你</p>
+          <h2 class="step-title">让你的 AI 娃娃更懂你</h2>
+          <p class="step-desc">这些信息会影响 TA 的表达方式与陪伴体验</p>
 
           <div class="persona-form">
             <div class="form-row">
               <label>昵称</label>
               <el-input v-model="persona.nickname" placeholder='比如"小雷"' />
+              <p class="form-help">娃娃会优先用这个称呼与你互动</p>
             </div>
 
             <div class="form-row">
@@ -141,64 +184,69 @@
               </div>
             </div>
 
-            <div class="form-row">
-              <label>星座</label>
-              <el-select v-model="persona.zodiac" placeholder="选一个" clearable style="width:100%">
-                <el-option v-for="z in zodiacOpts" :key="z" :label="z" :value="z" />
-              </el-select>
-            </div>
+            <el-collapse v-model="personaAdvancedOpen" class="persona-collapse">
+              <el-collapse-item name="advanced" title="更多个性设定（可选）">
+                <div class="form-row">
+                  <label>星座</label>
+                  <el-select v-model="persona.zodiac" placeholder="选一个" clearable style="width:100%">
+                    <el-option v-for="z in zodiacOpts" :key="z" :label="z" :value="z" />
+                  </el-select>
+                </div>
 
-            <div class="form-row">
-              <label>MBTI</label>
-              <el-select v-model="persona.mbti" placeholder="选一个（不确定也没关系）" clearable style="width:100%">
-                <el-option v-for="m in mbtiOpts" :key="m" :label="m" :value="m" />
-              </el-select>
-            </div>
+                <div class="form-row">
+                  <label>MBTI</label>
+                  <el-select v-model="persona.mbti" placeholder="选一个（不确定也没关系）" clearable style="width:100%">
+                    <el-option v-for="m in mbtiOpts" :key="m" :label="m" :value="m" />
+                  </el-select>
+                </div>
 
-            <div class="form-row">
-              <label>职业</label>
-              <el-input v-model="persona.job" placeholder='比如"产品经理"' />
-            </div>
+                <div class="form-row">
+                  <label>职业</label>
+                  <el-input v-model="persona.job" placeholder='比如"产品经理"' />
+                </div>
 
-            <div class="form-row">
-              <label>兴趣爱好</label>
-              <div class="chip-group flex-wrap">
-                <span
-                  v-for="h in hobbyOpts" :key="h"
-                  class="chip"
-                  :class="{ active: persona.hobbies.includes(h) }"
-                  @click="toggleHobby(h)"
-                >{{ h }}</span>
-              </div>
-            </div>
+                <div class="form-row">
+                  <label>兴趣爱好</label>
+                  <div class="chip-group flex-wrap">
+                    <span
+                      v-for="h in hobbyOpts" :key="h"
+                      class="chip"
+                      :class="{ active: persona.hobbies.includes(h) }"
+                      @click="toggleHobby(h)"
+                    >{{ h }}</span>
+                  </div>
+                </div>
 
-            <div class="form-row">
-              <label>说话风格偏好</label>
-              <div class="chip-group flex-wrap">
-                <span
-                  v-for="s in styleOpts" :key="s"
-                  class="chip"
-                  :class="{ active: persona.style === s }"
-                  @click="persona.style = s"
-                >{{ s }}</span>
-              </div>
-            </div>
+                <div class="form-row">
+                  <label>说话风格偏好</label>
+                  <div class="chip-group flex-wrap">
+                    <span
+                      v-for="s in styleOpts" :key="s"
+                      class="chip"
+                      :class="{ active: persona.style === s }"
+                      @click="persona.style = s"
+                    >{{ s }}</span>
+                  </div>
+                </div>
 
-            <div class="form-row">
-              <label>补充说明</label>
-              <el-input
-                v-model="persona.note"
-                placeholder='比如"别老催我，我慢热"'
-                type="textarea"
-                :rows="2"
-              />
-            </div>
+                <div class="form-row">
+                  <label>补充说明</label>
+                  <el-input
+                    v-model="persona.note"
+                    placeholder='比如"别老催我，我慢热"'
+                    type="textarea"
+                    :rows="2"
+                  />
+                </div>
+              </el-collapse-item>
+            </el-collapse>
           </div>
 
           <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep2">
-            保存并下一步
+            保存人设，下一步
           </el-button>
-          <el-button class="btn-skip" @click="skipStep">跳过人设，下一步</el-button>
+          <el-button class="btn-skip" @click="skipStep">先跳过，后续可补充</el-button>
+          </template>
         </div>
       </transition>
 
@@ -206,8 +254,9 @@
       <transition name="fade" mode="out-in">
         <div v-if="currentStep === 3" key="s3" class="step-panel">
           <div class="step-icon">🎙️</div>
-          <h2 class="step-title">选一个声音</h2>
-          <p class="step-desc">不选也可以，系统会保持当前或默认声音</p>
+          <p class="step-kicker">第 3 步 · 选择声音</p>
+          <h2 class="step-title">选一个更有陪伴感的声音</h2>
+          <p class="step-desc">声音会成为娃娃与你互动的第一印象</p>
 
           <div class="voice-config-header">
             <span class="voice-config-title">语音配置</span>
@@ -251,9 +300,9 @@
           </div>
 
           <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep3">
-            保存并下一步
+            保存声音，下一步
           </el-button>
-          <el-button class="btn-skip" @click="skipStep">保持当前声音，下一步</el-button>
+          <el-button class="btn-skip" @click="skipStep">先用当前声音，下一步</el-button>
         </div>
       </transition>
 
@@ -261,8 +310,9 @@
       <transition name="fade" mode="out-in">
         <div v-if="currentStep === 4" key="s4" class="step-panel">
           <div class="step-icon">📡</div>
-          <h2 class="step-title">最后一步：绑定设备（可选）</h2>
-          <p class="step-desc">开机后设备会播报 6 位数字<br />你也可以先跳过，稍后再绑定</p>
+          <p class="step-kicker">第 4 步 · 连接到现实（可选）</p>
+          <h2 class="step-title">把你的娃娃连接到设备</h2>
+          <p class="step-desc">输入设备播报的 6 位验证码，也可以稍后在控制台绑定</p>
           <div class="code-inputs">
             <input
               v-for="i in 6"
@@ -281,9 +331,9 @@
           </div>
           <p v-if="bindError" class="error-text">{{ bindError }}</p>
           <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep4">
-            验证并绑定
+            连接我的娃娃
           </el-button>
-          <el-button class="btn-skip" @click="skipStep">暂不绑定，完成设置</el-button>
+          <el-button class="btn-skip" @click="skipStep">稍后连接，先开始陪伴</el-button>
           <el-collapse class="hint-collapse">
             <el-collapse-item title="没看到验证码？">
               <p>1. 确认设备已接通电源并连接 Wi-Fi</p>
@@ -298,8 +348,10 @@
       <transition name="fade" mode="out-in">
         <div v-if="currentStep === 5" key="s5" class="step-panel done-panel">
           <div class="step-icon done-bounce">🎉</div>
-          <h2 class="step-title">已经可以开口了！</h2>
-          <p class="step-desc">对着设备说 <strong>"你好{{ agentName }}"</strong> 试试</p>
+          <p class="step-kicker">第 5 步 · 开始陪伴</p>
+          <h2 class="step-title">你的 AI 娃娃已准备好陪伴你</h2>
+          <p class="step-desc">从今天开始，TA 会在每次对话中慢慢成长</p>
+          <div class="growth-tip">成长进度：已完成 {{ getSetupProgressText() }} 个核心设置项</div>
           <div class="summary-card">
             <div class="summary-row">
               <span class="s-label">智能体名称</span>
@@ -314,7 +366,7 @@
               <span class="s-value">{{ selectedVoice ? getVoiceDisplayName(selectedVoice) : '保持当前/默认' }}</span>
             </div>
           </div>
-          <el-button type="primary" class="btn-next" @click="goHome">进入控制台</el-button>
+          <el-button type="primary" class="btn-next" @click="goHome">开始陪伴对话</el-button>
         </div>
       </transition>
 
@@ -332,6 +384,20 @@ export default {
   computed: {
     canContinueWithExisting() {
       return String(this.selectedExistingAgent || '').trim().length > 0
+    },
+
+    existingFlowSummary() {
+      if (!this.agentId) {
+        return '你可以直接修改现有人设、声音，或补充绑定新设备'
+      }
+      const selected = this.existingAgents.find((agent) => String(agent.id || agent.agentId || '') === String(this.agentId))
+      const deviceCount = selected && selected.deviceCount ? selected.deviceCount : 0
+      const voiceName = this.currentAgentConfig && this.currentAgentConfig.ttsVoiceId
+        ? this.currentAgentConfig.ttsVoiceId
+        : '当前/默认声音'
+      return deviceCount > 0
+        ? `当前已绑定 ${deviceCount} 台设备，当前音色：${voiceName}`
+        : '当前还没有绑定设备，建议完成设定后再连接设备'
     },
 
     displayUsername() {
@@ -360,6 +426,10 @@ export default {
       agentId: null,
       existingAgents: [],
       selectedExistingAgent: null,
+      userFlowType: 'new',
+      selectedAction: 'all',
+      showExistingActionStep: false,
+      currentAgentConfig: {},
 
       // Step 2
       codeArr: ['', '', '', '', '', ''],
@@ -378,6 +448,7 @@ export default {
         style: '',
         note: ''
       },
+      personaAdvancedOpen: [],
 
       genderOpts: ['男', '女', '不想说'],
       ageOpts: ['18岁以下', '18~25', '26~35', '36~45', '45+'],
@@ -426,6 +497,11 @@ export default {
       if (!this.agentName.trim()) {
         this.agentName = '小智'
       }
+      this.userFlowType = 'new'
+      this.selectedAction = 'all'
+      this.showExistingActionStep = false
+      this.currentAgentConfig = {}
+      this.deviceBound = false
       this.loading = true
       Api.agent.addAgent(this.agentName.trim(), ({ data }) => {
         this.loading = false
@@ -447,16 +523,19 @@ export default {
           this.existingAgents = (data.data || []).map((agent) => ({
             ...agent,
             id: String(agent.id || agent.agentId || ''),
-            agentName: agent.agentName || agent.name || '未命名伙伴'
+            agentName: agent.agentName || agent.name || '未命名伙伴',
+            deviceCount: 0
           }))
           if (this.existingAgents.length === 0) {
             this.$message.warning('暂无现有伙伴，请创建新伙伴')
             this.selectMode = null
           } else {
             this.selectMode = 'existing'
+            this.userFlowType = 'existing'
             if (!this.selectedExistingAgent) {
               this.selectedExistingAgent = String(this.existingAgents[0].id || this.existingAgents[0].agentId || '')
             }
+            this.loadExistingAgentStatuses()
           }
         } else {
           this.$message.error(data.msg || '加载伙伴列表失败')
@@ -467,6 +546,74 @@ export default {
     selectExistingAgent(agent) {
       this.selectedExistingAgent = String(agent.id || agent.agentId || '')
       this.bindError = ''
+    },
+
+    loadExistingAgentStatuses() {
+      this.existingAgents.forEach((agent, index) => {
+        const agentId = String(agent.id || agent.agentId || '')
+        if (!agentId) return
+        Api.device.getAgentBindDevices(agentId, (res) => {
+          const deviceCount = this.extractDeviceCount(res)
+          this.$set(this.existingAgents, index, {
+            ...this.existingAgents[index],
+            deviceCount
+          })
+        })
+      })
+    },
+
+    extractDeviceCount(res) {
+      const list = this.extractDeviceList(res)
+      return Array.isArray(list) ? list.length : 0
+    },
+
+    extractDeviceList(res) {
+      if (Array.isArray(res)) {
+        return res
+      }
+      const data = res && res.data ? res.data : res
+      if (Array.isArray(data)) {
+        return data
+      }
+      const candidates = [
+        data && data.data,
+        data && data.list,
+        data && data.rows,
+        data && data.records,
+        data && data.data && data.data.list
+      ]
+      for (const candidate of candidates) {
+        if (Array.isArray(candidate)) {
+          return candidate
+        }
+      }
+      return []
+    },
+
+    prepareSelectedAgentContext(agentId, callback) {
+      Api.agent.getDeviceConfig(agentId, ({ data }) => {
+        const cfg = data && data.code === 0 ? (data.data || {}) : {}
+        this.currentAgentConfig = cfg
+        const selected = this.existingAgents.find((agent) => String(agent.id || agent.agentId || '') === String(agentId))
+        const boundCount = selected && selected.deviceCount ? selected.deviceCount : 0
+        this.deviceBound = boundCount > 0
+        if (cfg.ttsModelId) {
+          this.selectedTtsModelId = cfg.ttsModelId
+          this.loadVoiceList()
+        }
+        if (callback) callback(boundCount)
+      })
+    },
+
+    syncSelectedVoiceWithConfig() {
+      if (!this.currentAgentConfig || !this.currentAgentConfig.ttsVoiceId) {
+        return
+      }
+      const targetId = String(this.currentAgentConfig.ttsVoiceId)
+      const matched = this.voiceList.find((voice) => String(this.getVoiceId(voice)) === targetId)
+      if (matched) {
+        this.selectedVoice = matched
+      }
     },
 
     // 选择现有 Agent
@@ -484,13 +631,44 @@ export default {
       if (selected && (selected.agentName || selected.name)) {
         this.agentName = selected.agentName || selected.name
       }
-      this.currentStep = 2
+      this.userFlowType = 'existing'
+      this.selectedAction = 'all'
+      this.prepareSelectedAgentContext(agentId, (boundCount) => {
+        this.showExistingActionStep = boundCount > 0
+        this.currentStep = 2
+      })
+    },
+
+    startExistingAction(action) {
+      this.selectedAction = action
+      this.showExistingActionStep = false
+      if (action === 'persona') {
+        this.currentStep = 2
+      } else if (action === 'voice') {
+        this.currentStep = 3
+      } else if (action === 'bind') {
+        this.currentStep = 4
+      }
     },
 
     isAgentSelected(agent) {
       const current = String(this.selectedExistingAgent || '')
       const target = String(agent.id || agent.agentId || '')
       return current === target
+    },
+
+    hasPersonaProfile() {
+      const p = this.persona
+      return !!(p.nickname || p.gender || p.age || p.zodiac || p.mbti ||
+        p.job || p.hobbies.length || p.style || p.note)
+    },
+
+    getSetupProgressText() {
+      const completedCount = 1 +
+        (this.hasPersonaProfile() ? 1 : 0) +
+        (this.selectedVoice ? 1 : 0) +
+        (this.deviceBound ? 1 : 0)
+      return `${completedCount}/4`
     },
 
     // ── Step 2 ──
@@ -538,14 +716,12 @@ export default {
         this.currentStep = 1
         return
       }
-      const p = this.persona
-      const hasAnything = p.nickname || p.gender || p.age || p.zodiac || p.mbti ||
-        p.job || p.hobbies.length || p.style || p.note
-
-      if (!hasAnything || !this.agentId) {
-        this.currentStep = 3
+      if (!this.hasPersonaProfile()) {
+        this.currentStep = this.userFlowType === 'existing' && this.selectedAction === 'persona' ? 5 : 3
         return
       }
+
+      const p = this.persona
 
       const startMarker = '【用户信息-引导配置开始】'
       const endMarker = '【用户信息-引导配置结束】'
@@ -581,11 +757,11 @@ export default {
             systemPrompt: newPrompt
           }, () => {
             this.loading = false
-            this.currentStep = 3
+            this.currentStep = this.userFlowType === 'existing' && this.selectedAction === 'persona' ? 5 : 3
           })
         } else {
           this.loading = false
-          this.currentStep = 3
+          this.currentStep = this.userFlowType === 'existing' && this.selectedAction === 'persona' ? 5 : 3
         }
       })
     },
@@ -602,7 +778,7 @@ export default {
 
     handleStep3() {
       if (!this.agentId || !this.selectedVoice) {
-        this.currentStep = 4
+        this.currentStep = this.userFlowType === 'existing' && this.selectedAction === 'voice' ? 5 : 4
         return
       }
       this.loading = true
@@ -615,11 +791,11 @@ export default {
             ttsVoiceId: this.getVoiceId(this.selectedVoice)
           }, () => {
             this.loading = false
-            this.currentStep = 4
+            this.currentStep = this.userFlowType === 'existing' && this.selectedAction === 'voice' ? 5 : 4
           })
         } else {
           this.loading = false
-          this.currentStep = 4
+          this.currentStep = this.userFlowType === 'existing' && this.selectedAction === 'voice' ? 5 : 4
         }
       })
     },
@@ -649,6 +825,7 @@ export default {
       Api.model.getModelVoices(this.selectedTtsModelId, '', ({ data }) => {
         if (data && data.code === 0 && Array.isArray(data.data) && data.data.length > 0) {
           this.applyVoiceList(data.data)
+          this.syncSelectedVoiceWithConfig()
           this.voiceLoading = false
           return
         }
@@ -656,6 +833,7 @@ export default {
         Api.timbre.getVoiceList({ ttsModelId: this.selectedTtsModelId, page: 1, limit: 50 }, (res) => {
           const list = this.extractVoiceArray(res)
           this.applyVoiceList(list)
+          this.syncSelectedVoiceWithConfig()
           this.voiceLoading = false
         })
       })
@@ -757,10 +935,22 @@ export default {
     // ── 跳过 ──
     skipStep() {
       if (this.currentStep === 2) {
+        if (this.showExistingActionStep) {
+          this.goHome()
+          return
+        }
+        if (this.userFlowType === 'existing' && this.selectedAction === 'persona') {
+          this.currentStep = 5
+          return
+        }
         this.currentStep = 3
         return
       }
       if (this.currentStep === 3) {
+        if (this.userFlowType === 'existing' && this.selectedAction === 'voice') {
+          this.currentStep = 5
+          return
+        }
         this.currentStep = 4
         return
       }
@@ -937,6 +1127,18 @@ export default {
     letter-spacing: 0.2px;
   }
 
+  .step-kicker {
+    font-size: 12px;
+    color: #5f73b7;
+    background: rgba(87, 120, 255, 0.12);
+    border: 1px solid #d5dfff;
+    border-radius: 999px;
+    padding: 4px 10px;
+    margin: 0 0 12px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
   .step-desc {
     font-size: 15px;
     color: #697289;
@@ -1073,6 +1275,41 @@ export default {
       margin-bottom: 6px;
       font-weight: 600;
     }
+
+    .form-help {
+      margin: 8px 0 0;
+      font-size: 12px;
+      color: #8a95ad;
+      line-height: 1.4;
+    }
+  }
+}
+
+.persona-collapse {
+  width: 100%;
+  margin-top: 6px;
+  border: 1px solid #e6ecff;
+  border-radius: 14px;
+  background: #f9fbff;
+  padding: 0 12px;
+
+  ::v-deep .el-collapse-item__header {
+    height: 44px;
+    line-height: 44px;
+    border: none;
+    background: transparent;
+    color: #4d5a80;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  ::v-deep .el-collapse-item__wrap {
+    border: none;
+    background: transparent;
+  }
+
+  ::v-deep .el-collapse-item__content {
+    padding-bottom: 8px;
   }
 }
 
@@ -1211,6 +1448,85 @@ export default {
   }
 }
 
+.growth-tip {
+  width: 100%;
+  max-width: 620px;
+  border: 1px solid #dfe7ff;
+  background: linear-gradient(180deg, #f7f9ff 0%, #f0f4ff 100%);
+  color: #3d4a68;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 14px;
+  padding: 12px 14px;
+  margin: 4px 0 10px;
+}
+
+.existing-summary-card {
+  width: 100%;
+  max-width: 620px;
+  border: 1px solid #dfe7ff;
+  background: linear-gradient(180deg, #fbfcff 0%, #f4f7ff 100%);
+  border-radius: 16px;
+  padding: 16px 18px;
+  margin: 4px 0 18px;
+
+  .summary-main {
+    font-size: 18px;
+    font-weight: 700;
+    color: #2a3656;
+    margin-bottom: 6px;
+  }
+
+  .summary-sub {
+    font-size: 13px;
+    color: #73809d;
+    line-height: 1.6;
+  }
+}
+
+.action-grid {
+  width: 100%;
+  max-width: 620px;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 12px;
+}
+
+.action-card {
+  padding: 20px 16px;
+  border-radius: 18px;
+  border: 2px solid #e2e8ff;
+  background: #fff;
+  cursor: pointer;
+  transition: all 0.2s;
+  text-align: center;
+
+  &:hover {
+    border-color: #6a78ff;
+    box-shadow: 0 10px 24px rgba(87, 120, 255, 0.14);
+    transform: translateY(-2px);
+  }
+
+  .action-icon {
+    font-size: 30px;
+    margin-bottom: 10px;
+  }
+
+  .action-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: #2f3d5d;
+    margin-bottom: 6px;
+  }
+
+  .action-desc {
+    font-size: 12px;
+    color: #8590a8;
+    line-height: 1.5;
+  }
+}
+
 
 
 // 模式选择器
@@ -1343,6 +1659,31 @@ export default {
       max-width: 100%;
     }
 
+    .agent-status-row {
+      margin-top: 2px;
+    }
+
+    .agent-status {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+
+      &.bound {
+        color: #2b6b45;
+        background: #ecfbf2;
+        border: 1px solid #ccefdc;
+      }
+
+      &.unbound {
+        color: #8b5e16;
+        background: #fff7e7;
+        border: 1px solid #f8e0a6;
+      }
+    }
+
     .agent-check {
       width: 20px;
       height: 20px;
@@ -1446,6 +1787,10 @@ export default {
 
   .mode-selector .mode-grid {
     grid-template-columns: 1fr !important;
+  }
+
+  .action-grid {
+    grid-template-columns: 1fr;
   }
 
   .onboarding-header .header-right {
