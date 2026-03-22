@@ -6,7 +6,16 @@
         <img src="@/assets/xiaozhi-logo.png" alt="logo" />
         <span class="brand">小智</span>
       </div>
-      <span class="step-badge">{{ currentStep }} / 5</span>
+      <div class="header-right">
+        <span class="step-badge">{{ currentStep }} / 5</span>
+        <div class="account-pill">
+          <img src="@/assets/home/avatar.png" alt="avatar" class="account-avatar" />
+          <div class="account-meta">
+            <span class="account-label">当前账号</span>
+            <span class="account-name">{{ displayUsername }}</span>
+          </div>
+        </div>
+      </div>
     </div>
 
     <!-- 进度条 -->
@@ -24,26 +33,26 @@
           
           <!-- 模式选择 -->
           <div v-if="!selectMode" class="mode-selector">
-            <h2 class="step-title">选择开始方式</h2>
-            <p class="step-desc">新手快速上手 / 为现有伙伴配置</p>
+            <h2 class="step-title">先选择是否新建智能体</h2>
+            <p class="step-desc">你可以新建一个，也可以继续配置已有伙伴</p>
             
-            <div style="display: flex; gap: 20px; margin-top: 40px;">
+            <div class="mode-grid">
               <div class="mode-card" @click="selectMode = 'new'">
-                <div style="font-size: 48px; margin-bottom: 15px;">✨</div>
-                <div style="font-size: 16px; font-weight: 600; margin-bottom: 5px;">创建新伙伴</div>
-                <div style="font-size: 12px; color: #999;">快速创建一个新的 AI 伙伴</div>
+                <div class="mode-icon">✨</div>
+                <div class="mode-title">创建新伙伴</div>
+                <div class="mode-subtitle">快速创建一个新的 AI 伙伴</div>
               </div>
               
               <div class="mode-card" @click="loadExistingAgents">
-                <div style="font-size: 48px; margin-bottom: 15px;">⚙️</div>
-                <div style="font-size: 16px; font-weight: 600; margin-bottom: 5px;">选择现有伙伴</div>
-                <div style="font-size: 12px; color: #999;">配置你已有的 AI 伙伴</div>
+                <div class="mode-icon">⚙️</div>
+                <div class="mode-title">选择现有伙伴</div>
+                <div class="mode-subtitle">继续配置你已有的 AI 伙伴</div>
               </div>
             </div>
           </div>
 
           <!-- 创建新 Agent -->
-          <div v-else-if="selectMode === 'new'" style="animation: slideInUp 0.3s ease;">
+          <div v-else-if="selectMode === 'new'" class="mode-detail-panel">
             <h2 class="step-title">给 TA 取个名字</h2>
             <p class="step-desc">这是你的专属 AI 伙伴，名字可以随时改</p>
             <el-input
@@ -63,7 +72,7 @@
           </div>
 
           <!-- 选择现有 Agent -->
-          <div v-else-if="selectMode === 'existing'" style="animation: slideInUp 0.3s ease;">
+          <div v-else-if="selectMode === 'existing'" class="mode-detail-panel">
             <h2 class="step-title">选择要配置的伙伴</h2>
             <p class="step-desc">为现有伙伴配置设备和人设</p>
             <div v-if="existingAgents.length === 0" class="empty-state">
@@ -72,21 +81,21 @@
             <div v-else class="agent-list">
               <div
                 v-for="agent in existingAgents"
-                :key="agent.id"
+                :key="agent.id || agent.agentId"
                 class="agent-item"
-                :class="{ active: selectedExistingAgent === agent.id }"
-                @click="selectedExistingAgent = agent.id"
+                :class="{ active: isAgentSelected(agent) }"
+                @click="selectExistingAgent(agent)"
               >
-                <div style="font-size: 28px; margin-right: 15px;">🤖</div>
-                <div style="flex: 1;">
-                  <div style="font-weight: 600;">{{ agent.agentName }}</div>
-                  <div style="font-size: 12px; color: #999;">ID: {{ agent.id }}</div>
+                <div class="agent-avatar">🤖</div>
+                <div class="agent-meta">
+                  <div class="agent-name">{{ agent.agentName || agent.name || '未命名伙伴' }}</div>
+                  <div class="agent-id">ID: {{ agent.id || agent.agentId }}</div>
                 </div>
-                <el-radio :label="agent.id" :model-value="selectedExistingAgent"></el-radio>
+                <span class="agent-check" :class="{ active: isAgentSelected(agent) }"></span>
               </div>
             </div>
             <div style="display: flex; gap: 10px; margin-top: 20px;">
-              <el-button type="primary" class="btn-next flex-1" :loading="loading" :disabled="!selectedExistingAgent" @click="handleStep1Existing">
+              <el-button type="primary" class="btn-next flex-1" :loading="loading" :disabled="!canContinueWithExisting" @click="handleStep1Existing">
                 选择并继续
               </el-button>
               <el-button class="flex-1" @click="selectMode = null">返回选择</el-button>
@@ -121,7 +130,7 @@
           <el-button type="primary" class="btn-next" :loading="loading" @click="handleStep2">
             验证并绑定
           </el-button>
-          <el-button class="btn-skip" @click="skipStep">稍后再绑</el-button>
+          <el-button class="btn-skip" @click="skipStep">暂不添加设备，继续配置</el-button>
           <el-collapse class="hint-collapse">
             <el-collapse-item title="没看到验证码？">
               <p>1. 确认设备已接通电源并连接 Wi-Fi</p>
@@ -237,8 +246,13 @@
           <h2 class="step-title">选一个声音</h2>
           <p class="step-desc">你也可以之后上传自己的声音做克隆</p>
 
+          <div class="voice-config-header">
+            <span class="voice-config-title">语音配置</span>
+            <span class="voice-config-hint">先选语音引擎，再选一个音色</span>
+          </div>
+
           <!-- TTS 平台选择 -->
-          <div class="form-row" style="margin-bottom:12px">
+          <div class="form-row voice-form-row" style="margin-bottom:12px">
             <el-select
               v-model="selectedTtsModelId"
               placeholder="选择 TTS 引擎"
@@ -263,13 +277,13 @@
           <div v-else class="voice-list">
             <div
               v-for="v in voiceList"
-              :key="v.id"
+              :key="getVoiceId(v)"
               class="voice-card"
-              :class="{ selected: selectedVoice && selectedVoice.id === v.id }"
+              :class="{ selected: selectedVoice && getVoiceId(selectedVoice) === getVoiceId(v) }"
               @click="selectedVoice = v"
             >
-              <span class="voice-name">{{ v.name }}</span>
-              <el-tag size="mini" v-if="selectedVoice && selectedVoice.id === v.id" type="success">已选</el-tag>
+              <span class="voice-name">{{ getVoiceDisplayName(v) }}</span>
+              <el-tag size="mini" v-if="selectedVoice && getVoiceId(selectedVoice) === getVoiceId(v)" type="success">已选</el-tag>
             </div>
           </div>
 
@@ -303,7 +317,7 @@
             </div>
             <div class="summary-row">
               <span class="s-label">音色</span>
-              <span class="s-value">{{ selectedVoice ? selectedVoice.name : '默认' }}</span>
+              <span class="s-value">{{ selectedVoice ? getVoiceDisplayName(selectedVoice) : '默认' }}</span>
             </div>
           </div>
           <el-button type="primary" class="btn-next" @click="goHome">进入控制台</el-button>
@@ -316,14 +330,35 @@
 
 <script>
 import Api from '@/apis/api'
+import userApi from '@/apis/module/user'
 
 export default {
   name: 'Onboarding',
+
+  computed: {
+    canContinueWithExisting() {
+      return String(this.selectedExistingAgent || '').trim().length > 0
+    },
+
+    displayUsername() {
+      if (this.userInfo && this.userInfo.username) {
+        return this.userInfo.username
+      }
+      const storeUser = this.$store && this.$store.getters ? this.$store.getters.getUserInfo : null
+      if (storeUser && storeUser.username) {
+        return storeUser.username
+      }
+      return '未登录'
+    }
+  },
 
   data() {
     return {
       currentStep: 1,
       loading: false,
+      userInfo: {
+        username: ''
+      },
 
       // Step 1
       selectMode: null, // 'new' | 'existing' | null
@@ -373,10 +408,24 @@ export default {
   },
 
   mounted() {
+    this.fetchUserInfo()
     this.loadTtsPlatforms()
   },
 
   methods: {
+    fetchUserInfo() {
+      userApi.getUserInfo(({ data }) => {
+        if (data && data.code === 0 && data.data) {
+          this.userInfo = data.data
+        }
+      }, () => {
+        const storeUser = this.$store && this.$store.getters ? this.$store.getters.getUserInfo : null
+        if (storeUser && storeUser.username) {
+          this.userInfo = storeUser
+        }
+      })
+    },
+
     // ── Step 1 ──
     // 创建新 Agent
     handleStep1Create() {
@@ -401,12 +450,19 @@ export default {
       Api.agent.getAgentList(({ data }) => {
         this.loading = false
         if (data.code === 0) {
-          this.existingAgents = data.data || []
+          this.existingAgents = (data.data || []).map((agent) => ({
+            ...agent,
+            id: String(agent.id || agent.agentId || ''),
+            agentName: agent.agentName || agent.name || '未命名伙伴'
+          }))
           if (this.existingAgents.length === 0) {
             this.$message.warning('暂无现有伙伴，请创建新伙伴')
             this.selectMode = null
           } else {
             this.selectMode = 'existing'
+            if (!this.selectedExistingAgent) {
+              this.selectedExistingAgent = String(this.existingAgents[0].id || this.existingAgents[0].agentId || '')
+            }
           }
         } else {
           this.$message.error(data.msg || '加载伙伴列表失败')
@@ -414,23 +470,33 @@ export default {
       })
     },
 
+    selectExistingAgent(agent) {
+      this.selectedExistingAgent = String(agent.id || agent.agentId || '')
+      this.bindError = ''
+    },
+
     // 选择现有 Agent
     handleStep1Existing() {
-      if (!this.selectedExistingAgent) {
+      const agentId = String(this.selectedExistingAgent || '').trim()
+      if (!agentId) {
         this.$message.warning('请选择一个伙伴')
         return
       }
-      this.loading = true
-      // 验证伙伴是否存在
-      Api.agent.getDeviceConfig(this.selectedExistingAgent, ({ data }) => {
-        this.loading = false
-        if (data.code === 0) {
-          this.agentId = this.selectedExistingAgent
-          this.currentStep = 2
-        } else {
-          this.$message.error(data.msg || '加载伙伴配置失败')
-        }
+      const selected = this.existingAgents.find((agent) => {
+        const id = String(agent.id || agent.agentId || '')
+        return id === agentId
       })
+      this.agentId = agentId
+      if (selected && (selected.agentName || selected.name)) {
+        this.agentName = selected.agentName || selected.name
+      }
+      this.currentStep = 2
+    },
+
+    isAgentSelected(agent) {
+      const current = String(this.selectedExistingAgent || '')
+      const target = String(agent.id || agent.agentId || '')
+      return current === target
     },
 
     // ── Step 2 ──
@@ -473,6 +539,11 @@ export default {
     },
 
     handleStep2() {
+      if (!this.agentId) {
+        this.$message.warning('请先选择或创建伙伴')
+        this.currentStep = 1
+        return
+      }
       const code = this.codeArr.join('')
       if (code.length < 6) {
         this.bindError = '请输入完整的 6 位验证码'
@@ -511,8 +582,11 @@ export default {
         return
       }
 
+      const startMarker = '【用户信息-引导配置开始】'
+      const endMarker = '【用户信息-引导配置结束】'
+
       // 组合 system prompt 追加段落
-      let personaText = '【用户信息】\n'
+      let personaText = `${startMarker}\n`
       if (p.nickname) personaText += `我的昵称是${p.nickname}。\n`
       if (p.gender) personaText += `性别：${p.gender}。\n`
       if (p.age) personaText += `年龄段：${p.age}。\n`
@@ -522,6 +596,7 @@ export default {
       if (p.hobbies.length) personaText += `兴趣爱好：${p.hobbies.join('、')}。\n`
       if (p.style) personaText += `偏好的说话风格：${p.style}。\n`
       if (p.note) personaText += `其他说明：${p.note}。\n`
+      personaText += endMarker
 
       this.loading = true
       // 先获取当前 agent 配置，再追加 persona
@@ -529,14 +604,17 @@ export default {
         if (data.code === 0) {
           const cfg = data.data || {}
           const existingPrompt = cfg.systemPrompt || ''
-          const newPrompt = existingPrompt
-            ? existingPrompt + '\n\n' + personaText
+          const cleanedPrompt = existingPrompt
+            .replace(new RegExp(`${startMarker}[\\s\\S]*?${endMarker}\\n?`, 'g'), '')
+            .trim()
+          const newPrompt = cleanedPrompt
+            ? cleanedPrompt + '\n\n' + personaText
             : personaText
 
           Api.agent.updateAgentConfig(this.agentId, {
             ...cfg,
             systemPrompt: newPrompt
-          }, ({ data: r }) => {
+          }, () => {
             this.loading = false
             this.currentStep = 4
           })
@@ -569,14 +647,91 @@ export default {
       this.voiceLoading = true
       this.voiceList = []
       this.selectedVoice = null
-      Api.timbre.getVoiceList({ ttsModelId: this.selectedTtsModelId, page: 1, limit: 50 }, (res) => {
-        this.voiceLoading = false
-        const list = res.data || res || []
-        this.voiceList = Array.isArray(list) ? list : (list.list || [])
-        if (this.voiceList.length > 0) {
-          this.selectedVoice = this.voiceList[0]
+      Api.model.getModelVoices(this.selectedTtsModelId, '', ({ data }) => {
+        if (data && data.code === 0 && Array.isArray(data.data) && data.data.length > 0) {
+          this.applyVoiceList(data.data)
+          this.voiceLoading = false
+          return
         }
+
+        Api.timbre.getVoiceList({ ttsModelId: this.selectedTtsModelId, page: 1, limit: 50 }, (res) => {
+          const list = this.extractVoiceArray(res)
+          this.applyVoiceList(list)
+          this.voiceLoading = false
+        })
       })
+    },
+
+    applyVoiceList(list) {
+      this.voiceList = (list || []).map((item, index) => this.normalizeVoiceItem(item, index))
+      if (this.voiceList.length > 0) {
+        this.selectedVoice = this.voiceList[0]
+      }
+    },
+
+    extractVoiceArray(res) {
+      if (Array.isArray(res)) {
+        return res
+      }
+
+      if (!res || typeof res !== 'object') {
+        return []
+      }
+
+      const candidates = [
+        res.list,
+        res.data,
+        res.data && res.data.list,
+        res.data && res.data.data,
+        res.data && res.data.data && res.data.data.list,
+        res.rows,
+        res.records
+      ]
+
+      for (const candidate of candidates) {
+        if (Array.isArray(candidate)) {
+          return candidate
+        }
+      }
+
+      return []
+    },
+
+    normalizeVoiceItem(item, index) {
+      if (!item || typeof item !== 'object') {
+        return {
+          id: `voice-${index}`,
+          name: ''
+        }
+      }
+
+      const resolvedId = item.id || item.voiceId || item.ttsVoice || item.voiceCode || item.code || `voice-${index}`
+      const resolvedName = item.name || item.voiceName || item.title || item.ttsVoice || item.voiceId || ''
+
+      return {
+        ...item,
+        id: resolvedId,
+        name: resolvedName
+      }
+    },
+
+    getVoiceId(voice) {
+      if (!voice) {
+        return ''
+      }
+      return voice.id || voice.voiceId || voice.ttsVoice || voice.voiceCode || voice.code || ''
+    },
+
+    getVoiceDisplayName(voice) {
+      if (!voice) {
+        return ''
+      }
+      const realName = voice.name || voice.voiceName || voice.title || voice.ttsVoice || ''
+      if (realName) {
+        return realName
+      }
+      const voiceId = this.getVoiceId(voice)
+      return voiceId ? `未命名音色（${voiceId}）` : '未命名音色'
     },
 
     handleStep4() {
@@ -591,7 +746,7 @@ export default {
           Api.agent.updateAgentConfig(this.agentId, {
             ...cfg,
             ttsModelId: this.selectedTtsModelId,
-            ttsVoiceId: this.selectedVoice.id
+            ttsVoiceId: this.getVoiceId(this.selectedVoice)
           }, () => {
             this.loading = false
             this.currentStep = 5
@@ -605,7 +760,21 @@ export default {
 
     // ── 跳过 ──
     skipStep() {
-      this.currentStep++
+      if (this.currentStep === 2) {
+        this.bindError = ''
+        this.codeArr = ['', '', '', '', '', '']
+        this.currentStep = 3
+        return
+      }
+      if (this.currentStep === 3) {
+        this.currentStep = 4
+        return
+      }
+      if (this.currentStep === 4) {
+        this.currentStep = 5
+        return
+      }
+      this.currentStep = Math.min(this.currentStep + 1, 5)
     },
 
     // ── 完成 ──
@@ -620,58 +789,121 @@ export default {
 <style lang="scss" scoped>
 .onboarding-wrap {
   min-height: 100vh;
-  background: linear-gradient(135deg, #f0f4ff 0%, #fafbff 100%);
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(87, 120, 255, 0.15), transparent 55%),
+    radial-gradient(1000px 500px at 110% 0%, rgba(123, 94, 167, 0.14), transparent 50%),
+    linear-gradient(180deg, #f3f6ff 0%, #f8faff 45%, #f4f7ff 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
+  padding: 20px 16px 40px;
 }
 
 .onboarding-header {
   width: 100%;
-  max-width: 480px;
+  max-width: 980px;
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 20px 24px 0;
+  margin-bottom: 12px;
+
+  .header-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
 
   .header-logo {
     display: flex;
     align-items: center;
-    gap: 8px;
-    img { width: 36px; height: 36px; }
-    .brand { font-size: 18px; font-weight: 700; color: #333; }
+    gap: 10px;
+
+    img {
+      width: 36px;
+      height: 36px;
+    }
+
+    .brand {
+      font-size: 20px;
+      font-weight: 800;
+      color: #253046;
+      letter-spacing: 0.5px;
+    }
   }
 
   .step-badge {
     font-size: 13px;
-    color: #888;
-    background: #fff;
-    border: 1px solid #e0e0e0;
-    padding: 3px 10px;
+    color: #52607a;
+    background: rgba(255, 255, 255, 0.92);
+    border: 1px solid #dbe3ff;
+    padding: 6px 12px;
     border-radius: 20px;
+    box-shadow: 0 6px 20px rgba(87, 120, 255, 0.08);
+    font-weight: 600;
+  }
+
+  .account-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 10px;
+    border-radius: 999px;
+    border: 1px solid #dbe3ff;
+    background: rgba(255, 255, 255, 0.92);
+    box-shadow: 0 6px 20px rgba(87, 120, 255, 0.08);
+
+    .account-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      flex-shrink: 0;
+    }
+
+    .account-meta {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.1;
+    }
+
+    .account-label {
+      font-size: 11px;
+      color: #8b95ad;
+    }
+
+    .account-name {
+      font-size: 13px;
+      color: #2f3a53;
+      font-weight: 700;
+      max-width: 120px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
   }
 }
 
 .progress-track {
   width: 100%;
-  max-width: 480px;
-  height: 4px;
-  background: #e6e9f5;
-  margin: 12px 0;
-  border-radius: 2px;
+  max-width: 980px;
+  height: 8px;
+  background: rgba(222, 230, 250, 0.95);
+  margin: 4px 0 18px;
+  border-radius: 999px;
+  overflow: hidden;
+  box-shadow: inset 0 1px 2px rgba(17, 24, 39, 0.06);
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #5778ff, #7b5ea7);
-    border-radius: 2px;
+    background: linear-gradient(90deg, #4e6df6, #6f67f7 55%, #7b5ea7);
     transition: width 0.4s ease;
+    box-shadow: 0 6px 14px rgba(87, 120, 255, 0.35);
   }
 }
 
 .onboarding-body {
   width: 100%;
-  max-width: 480px;
-  padding: 0 24px 60px;
+  max-width: 980px;
+  padding: 0 0 20px;
   flex: 1;
 }
 
@@ -679,12 +911,21 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding-top: 20px;
+  padding: 36px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid #e3eaff;
+  border-radius: 24px;
+  box-shadow:
+    0 12px 38px rgba(34, 66, 161, 0.10),
+    0 2px 8px rgba(87, 120, 255, 0.08);
+  backdrop-filter: blur(5px);
   animation: fadeIn 0.3s ease;
+  max-width: 780px;
+  margin: 0 auto;
 
   .step-icon {
-    font-size: 52px;
-    margin-bottom: 16px;
+    font-size: 54px;
+    margin-bottom: 14px;
   }
 
   .done-bounce {
@@ -692,80 +933,94 @@ export default {
   }
 
   .step-title {
-    font-size: 22px;
-    font-weight: 700;
-    color: #1a1a2e;
+    font-size: 30px;
+    font-weight: 800;
+    color: #1f2a44;
     margin: 0 0 8px;
     text-align: center;
+    letter-spacing: 0.2px;
   }
 
   .step-desc {
-    font-size: 14px;
-    color: #888;
+    font-size: 15px;
+    color: #697289;
     text-align: center;
-    margin: 0 0 24px;
+    margin: 0 0 26px;
     line-height: 1.6;
   }
 
   .main-input {
     width: 100%;
+    max-width: 540px;
     font-size: 18px;
     margin-bottom: 24px;
 
     ::v-deep .el-input__inner {
       font-size: 18px;
-      height: 52px;
-      line-height: 52px;
-      border-radius: 12px;
+      height: 54px;
+      line-height: 54px;
+      border-radius: 14px;
       text-align: center;
+      border: 1px solid #d8e1ff;
+      box-shadow: 0 2px 10px rgba(87, 120, 255, 0.08);
     }
   }
 }
 
 .btn-next {
   width: 100%;
-  height: 48px;
+  max-width: 540px;
+  height: 50px;
   font-size: 16px;
-  border-radius: 12px;
-  background: linear-gradient(135deg, #5778ff, #7b5ea7);
+  border-radius: 14px;
+  background: linear-gradient(135deg, #4e6df6, #6f67f7 60%, #7c5dab);
   border: none;
   margin-top: 8px;
+  font-weight: 600;
+  box-shadow: 0 10px 20px rgba(87, 120, 255, 0.28);
 
-  &:hover { opacity: 0.9; }
+  &:hover {
+    opacity: 0.96;
+    transform: translateY(-1px);
+  }
 }
 
 .btn-skip {
   width: 100%;
+  max-width: 540px;
   margin-top: 12px;
-  height: 40px;
+  height: 42px;
   font-size: 14px;
   border-radius: 12px;
-  color: #888;
-  border-color: #ddd;
+  color: #6d7890;
+  border-color: #d3dcf9;
   background: transparent;
 }
 
 // 6位验证码输入
 .code-inputs {
   display: flex;
-  gap: 10px;
+  gap: 12px;
   justify-content: center;
-  margin-bottom: 16px;
+  margin-bottom: 18px;
 
   .code-box {
-    width: 48px;
-    height: 56px;
-    border: 2px solid #dde1f5;
-    border-radius: 12px;
+    width: 56px;
+    height: 62px;
+    border: 2px solid #d8e1ff;
+    border-radius: 14px;
     font-size: 24px;
     font-weight: 700;
     text-align: center;
     outline: none;
-    color: #333;
+    color: #2e344b;
     background: #fff;
-    transition: border-color 0.2s;
+    transition: all 0.2s;
 
-    &:focus { border-color: #5778ff; }
+    &:focus {
+      border-color: #5778ff;
+      box-shadow: 0 0 0 4px rgba(87, 120, 255, 0.15);
+    }
   }
 }
 
@@ -774,29 +1029,42 @@ export default {
   font-size: 13px;
   margin: -8px 0 12px;
   align-self: flex-start;
+  max-width: 540px;
 }
 
 .hint-collapse {
   width: 100%;
+  max-width: 540px;
   margin-top: 16px;
   border: none;
+  border-radius: 12px;
+  background: #f7f9ff;
+  padding: 0 14px;
 
   ::v-deep .el-collapse-item__header {
     font-size: 13px;
-    color: #5778ff;
+    color: #4e6df6;
     border: none;
     background: transparent;
+    font-weight: 600;
   }
+
   ::v-deep .el-collapse-item__wrap {
     border: none;
     background: transparent;
   }
-  p { font-size: 13px; color: #666; margin: 4px 0; }
+
+  p {
+    font-size: 13px;
+    color: #666;
+    margin: 4px 0;
+  }
 }
 
 // 个性设置表单
 .persona-form {
   width: 100%;
+  max-width: 620px;
 
   .form-row {
     margin-bottom: 16px;
@@ -805,9 +1073,9 @@ export default {
     label {
       display: block;
       font-size: 13px;
-      color: #666;
+      color: #525c73;
       margin-bottom: 6px;
-      font-weight: 500;
+      font-weight: 600;
     }
   }
 }
@@ -819,20 +1087,21 @@ export default {
   &.flex-wrap { flex-wrap: wrap; }
 
   .chip {
-    padding: 5px 14px;
+    padding: 6px 14px;
     border-radius: 20px;
-    border: 1.5px solid #dde1f5;
+    border: 1.5px solid #d6defa;
     font-size: 13px;
     cursor: pointer;
     background: #fff;
-    color: #555;
+    color: #4e576d;
     transition: all 0.15s;
     user-select: none;
 
     &.active {
-      background: #5778ff;
+      background: linear-gradient(135deg, #5778ff, #6f67f7);
       border-color: #5778ff;
       color: #fff;
+      box-shadow: 0 6px 16px rgba(87, 120, 255, 0.22);
     }
 
     &:hover:not(.active) { border-color: #5778ff; color: #5778ff; }
@@ -842,7 +1111,7 @@ export default {
 // 音色列表
 .loading-area {
   padding: 40px 0;
-  color: #aaa;
+  color: #8a93ab;
   font-size: 14px;
   display: flex;
   align-items: center;
@@ -850,13 +1119,14 @@ export default {
 }
 
 .empty-tip {
-  color: #aaa;
+  color: #8a93ab;
   font-size: 14px;
   padding: 30px 0;
 }
 
 .voice-list {
   width: 100%;
+  max-width: 620px;
   max-height: 320px;
   overflow-y: auto;
   margin-bottom: 16px;
@@ -868,18 +1138,55 @@ export default {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    padding: 12px 16px;
-    border-radius: 12px;
-    border: 2px solid #edeef5;
+    padding: 13px 16px;
+    border-radius: 14px;
+    border: 2px solid #e1e7fb;
     background: #fff;
     cursor: pointer;
     transition: all 0.15s;
 
-    .voice-name { font-size: 14px; color: #333; }
+    .voice-name {
+      font-size: 14px;
+      color: #2f3750;
+      font-weight: 600;
+    }
 
-    &:hover { border-color: #5778ff; }
-    &.selected { border-color: #5778ff; background: #f0f4ff; }
+    &:hover {
+      border-color: #5778ff;
+      box-shadow: 0 8px 18px rgba(87, 120, 255, 0.12);
+    }
+
+    &.selected {
+      border-color: #5778ff;
+      background: #f0f4ff;
+    }
   }
+}
+
+.voice-config-header {
+  width: 100%;
+  max-width: 620px;
+  margin-bottom: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+
+  .voice-config-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #3a4762;
+  }
+
+  .voice-config-hint {
+    font-size: 12px;
+    color: #8b95ad;
+  }
+}
+
+.voice-form-row {
+  width: 100%;
+  max-width: 620px;
 }
 
 // 完成页 - 摘要卡片
@@ -887,11 +1194,13 @@ export default {
 
 .summary-card {
   width: 100%;
+  max-width: 620px;
   background: #fff;
-  border-radius: 16px;
+  border-radius: 18px;
+  border: 1px solid #e3e9ff;
   padding: 20px;
   margin: 20px 0 28px;
-  box-shadow: 0 2px 16px rgba(87, 120, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(87, 120, 255, 0.12);
 
   .summary-row {
     display: flex;
@@ -911,15 +1220,25 @@ export default {
 // 模式选择器
 .mode-selector {
   animation: fadeIn 0.3s ease;
+  width: 100%;
+  max-width: 640px;
+
+  .mode-grid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+    margin-top: 28px;
+  }
 
   .mode-card {
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 32px 20px;
-    border: 2px solid #edeef5;
-    border-radius: 16px;
+    padding: 30px 18px;
+    border: 2px solid #e1e7fb;
+    border-radius: 18px;
     background: #fff;
     cursor: pointer;
     transition: all 0.2s;
@@ -927,26 +1246,49 @@ export default {
 
     &:hover {
       border-color: #5778ff;
-      box-shadow: 0 4px 16px rgba(87, 120, 255, 0.12);
+      box-shadow: 0 10px 24px rgba(87, 120, 255, 0.18);
       transform: translateY(-2px);
     }
 
     &:active {
       transform: translateY(0);
     }
+
+    .mode-icon {
+      font-size: 46px;
+      margin-bottom: 14px;
+    }
+
+    .mode-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 6px;
+      color: #2c3a58;
+    }
+
+    .mode-subtitle {
+      font-size: 12px;
+      color: #8a95ad;
+    }
   }
+}
+
+.mode-detail-panel {
+  width: 100%;
+  animation: slideInUp 0.3s ease;
 }
 
 // Agent 列表
 .empty-state {
   text-align: center;
   padding: 40px 0;
-  color: #aaa;
+  color: #8a93ab;
   font-size: 14px;
 }
 
 .agent-list {
   width: 100%;
+  max-width: 640px;
   max-height: 400px;
   overflow-y: auto;
   display: flex;
@@ -957,9 +1299,9 @@ export default {
   .agent-item {
     display: flex;
     align-items: center;
-    padding: 16px;
-    border-radius: 12px;
-    border: 2px solid #edeef5;
+    padding: 14px 16px;
+    border-radius: 14px;
+    border: 2px solid #e1e7fb;
     background: #fff;
     cursor: pointer;
     transition: all 0.15s;
@@ -973,12 +1315,106 @@ export default {
       border-color: #5778ff;
       background: #f0f4ff;
     }
+
+    .agent-avatar {
+      font-size: 28px;
+      margin-right: 14px;
+      flex-shrink: 0;
+    }
+
+    .agent-meta {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .agent-name {
+      font-size: 18px;
+      font-weight: 700;
+      color: #273553;
+      line-height: 1.2;
+    }
+
+    .agent-id {
+      font-size: 13px;
+      color: #8a95ad;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 100%;
+    }
+
+    .agent-check {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      border: 2px solid #c7d3fb;
+      margin-left: 12px;
+      flex-shrink: 0;
+      position: relative;
+      transition: all 0.2s;
+
+      &.active {
+        border-color: #5778ff;
+        background: #5778ff;
+      }
+
+      &.active::after {
+        content: '';
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: #fff;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+    }
   }
 }
 
 // 布局辅助类
 .flex-1 {
   flex: 1;
+}
+
+::v-deep .el-input__inner,
+::v-deep .el-select .el-input__inner,
+::v-deep .el-textarea__inner {
+  border-radius: 12px;
+  border-color: #d7e0fb;
+}
+
+::v-deep .el-input__inner:focus,
+::v-deep .el-textarea__inner:focus {
+  border-color: #5778ff;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounce {
+  0%, 100% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.1);
+  }
+  65% {
+    transform: scale(0.96);
+  }
 }
 
 @keyframes slideInUp {
@@ -991,5 +1427,54 @@ export default {
     transform: translateY(0);
   }
 }
+
+@media (max-width: 900px) {
+  .onboarding-wrap {
+    padding: 10px 10px 24px;
+  }
+
+  .onboarding-header,
+  .progress-track,
+  .onboarding-body {
+    max-width: 100%;
+  }
+
+  .step-panel {
+    padding: 24px 16px;
+    border-radius: 18px;
+
+    .step-title {
+      font-size: 24px;
+    }
+  }
+
+  .mode-selector .mode-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .onboarding-header .header-right {
+    gap: 8px;
+  }
+
+  .onboarding-header .account-pill {
+    padding: 4px 8px;
+  }
+
+  .onboarding-header .account-pill .account-name {
+    max-width: 90px;
+  }
+
+  .code-inputs {
+    gap: 8px;
+
+    .code-box {
+      width: 46px;
+      height: 52px;
+      font-size: 22px;
+    }
+  }
+}
+
+</style>
 
 
