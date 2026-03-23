@@ -16,15 +16,14 @@
       </el-header>
       <el-main class="auth-main">
         <div class="login-box" @keyup.enter="login">
-          <div class="login-title-row">
-            <img loading="lazy" alt="" src="@/assets/xiaozhi-logo.png" class="login-title-icon" />
-            <div class="login-text">{{ $t("login.title") }}</div>
-
-            <div class="login-welcome">
-              欢迎回到小喵伙伴
+          <div class="login-title-row enhanced-login-title-row">
+            <div class="login-title-left">
+              <div class="login-title-icon enhanced-login-logo login-cat-emoji">🐱</div>
+              <div class="login-title-texts">
+                <div class="login-text enhanced-login-text">{{ $t("login.title") }}</div>
+                <div class="login-welcome enhanced-login-welcome">欢迎回到小喵伙伴</div>
+              </div>
             </div>
-
-            <!-- 语言切换下拉菜单 -->
             <el-dropdown trigger="click" class="title-language-dropdown"
               @visible-change="handleLanguageDropdownVisibleChange">
               <span class="el-dropdown-link">
@@ -49,7 +48,13 @@
                 </el-dropdown-item>
               </el-dropdown-menu>
             </el-dropdown>
+            <!-- SVG装饰点缀 -->
+            <svg class="login-decor-dot" width="18" height="18" viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <circle cx="9" cy="9" r="6" fill="#8b7cf6" fill-opacity="0.18"/>
+            </svg>
           </div>
+          <!-- 渐变横线装饰 -->
+          <div class="login-title-gradient-bar"></div>
           <div style="padding: 0 30px">
             <!-- 用户名登录 -->
             <template v-if="!isMobileLogin">
@@ -425,5 +430,74 @@ export default {
     background-color: #6959d6;
     border-color: #6959d6;
   }
+}
+</style>
+
+<style lang="scss" scoped>
+.login-cat-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  background: linear-gradient(145deg, #fff8f6 60%, #f8f1ff 100%);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 4px 16px rgba(246, 183, 193, 0.13);
+}
+</style>
+
+<style lang="scss" scoped>
+.enhanced-login-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding: 0 30px 0 30px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.login-title-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.enhanced-login-logo {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  box-shadow: 0 4px 16px rgba(139, 124, 246, 0.13);
+}
+.login-title-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.enhanced-login-text {
+  font-size: 32px;
+  font-weight: 800;
+  color: #8b7cf6;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.enhanced-login-welcome {
+  font-size: 15px;
+  color: #8f879f;
+  font-weight: 500;
+  margin-top: 2px;
+  letter-spacing: 0.01em;
+}
+.login-title-gradient-bar {
+  height: 4px;
+  width: 100px;
+  margin: 0 0 18px 30px;
+  border-radius: 4px;
+  background: linear-gradient(90deg, #8b7cf6 0%, #f6b7c1 100%);
+}
+.login-decor-dot {
+  position: absolute;
+  right: -12px;
+  top: 8px;
+  z-index: 2;
 }
 </style>

@@ -17,11 +17,13 @@
       <el-main class="auth-main">
         <div class="login-box">
           <!-- 修改标题部分 -->
-          <div class="login-title-row">
-            <img loading="lazy" alt="" src="@/assets/xiaozhi-logo.png" class="login-title-icon" />
-            <div class="login-text">{{ $t('register.title') }}</div>
-            <div class="login-welcome">
-              欢迎使用小喵伙伴
+          <div class="login-title-row enhanced-login-title-row">
+            <div class="login-title-left">
+              <div class="login-title-icon enhanced-login-logo login-cat-emoji">🐱</div>
+              <div class="login-title-texts">
+                <div class="login-text enhanced-login-text">{{ $t('register.title') }}</div>
+                <div class="login-welcome enhanced-login-welcome">欢迎使用小喵伙伴</div>
+              </div>
             </div>
           </div>
 
@@ -369,5 +371,52 @@ export default {
     background: #c0c4cc;
     cursor: not-allowed;
   }
+}
+</style>
+
+<style lang="scss" scoped>
+.login-cat-emoji {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 38px;
+  background: linear-gradient(145deg, #fff8f6 60%, #f8f1ff 100%);
+  border-radius: 12px;
+  width: 44px;
+  height: 44px;
+  box-shadow: 0 4px 16px rgba(246, 183, 193, 0.13);
+}
+.enhanced-login-title-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 0 30px 0 30px;
+  margin-bottom: 18px;
+  position: relative;
+}
+.login-title-left {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.login-title-texts {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 2px;
+}
+.enhanced-login-text {
+  font-size: 32px;
+  font-weight: 800;
+  color: #8b7cf6;
+  letter-spacing: 0.01em;
+  line-height: 1.1;
+}
+.enhanced-login-welcome {
+  font-size: 15px;
+  color: #8f879f;
+  font-weight: 500;
+  margin-top: 2px;
+  letter-spacing: 0.01em;
 }
 </style>
