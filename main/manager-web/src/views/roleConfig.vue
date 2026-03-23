@@ -15,6 +15,10 @@
                 <img loading="lazy" src="@/assets/home/setting-user.png" alt="" />
               </div>
               <span class="header-title">{{ form.agentName }}</span>
+              <div class="mobile-hint-toggle" @click="showRestartNoticeMobile = !showRestartNoticeMobile">
+                <span>{{ showRestartNoticeMobile ? $t('roleConfig.hideNotice') : $t('roleConfig.showNotice') }}</span>
+                <i class="el-icon-arrow-down" :class="{ 'is-open': showRestartNoticeMobile }"></i>
+              </div>
               <div class="header-actions">
                 <div class="hint-text">
                   <img loading="lazy" src="@/assets/home/info.png" alt="" />
@@ -28,6 +32,10 @@
                 }}</el-button>
                 <button class="custom-close-btn" @click="goToHome">×</button>
               </div>
+            </div>
+            <div class="mobile-hint-panel" v-if="isMobileView && showRestartNoticeMobile">
+              <img loading="lazy" src="@/assets/home/info.png" alt="" />
+              <span>{{ $t("roleConfig.restartNotice") }}</span>
             </div>
             <div class="divider"></div>
 
@@ -119,7 +127,14 @@
                       />
                     </el-form-item>
                   </div>
-                  <div class="form-column">
+                    <div class="mobile-advanced-toggle" @click="showAdvancedMobile = !showAdvancedMobile">
+                      <span class="mobile-advanced-title">{{ $t('roleConfig.advancedSettings') }}</span>
+                      <span class="mobile-advanced-action">
+                        {{ showAdvancedMobile ? $t('roleConfig.hideAdvanced') : $t('roleConfig.showAdvanced') }}
+                        <i class="el-icon-arrow-down" :class="{ 'is-open': showAdvancedMobile }"></i>
+                      </span>
+                    </div>
+                    <div class="form-column advanced-column" v-show="!isMobileView || showAdvancedMobile">
                     <div class="model-row">
                       <el-form-item 
                         v-if="featureStatus.vad" 
@@ -357,6 +372,9 @@ export default {
       isPaused: false,
       currentAudio: null,
       currentPlayingVoiceId: null,
+      isMobileView: false,
+      showAdvancedMobile: false,
+      showRestartNoticeMobile: false,
       // 功能状态
       featureStatus: {
         vad: false, // 语言检测活动功能状态
@@ -365,6 +383,12 @@ export default {
     };
   },
   methods: {
+    updateMobileView() {
+      this.isMobileView = window.innerWidth <= 992;
+      if (!this.isMobileView) {
+        this.showAdvancedMobile = true;
+      }
+    },
     goToHome() {
       this.$router.push("/home");
     },
@@ -1033,6 +1057,8 @@ export default {
     },
   },
   async mounted() {
+    this.updateMobileView();
+    window.addEventListener("resize", this.updateMobileView);
     const agentId = this.$route.query.agentId;
     if (agentId) {
       this.fetchAgentConfig(agentId);
@@ -1042,6 +1068,9 @@ export default {
     this.fetchTemplates();
     // 加载功能状态，确保featureManager已初始化
     await this.loadFeatureStatus();
+  },
+  beforeDestroy() {
+    window.removeEventListener("resize", this.updateMobileView);
   },
 };
 </script>
@@ -1168,6 +1197,15 @@ export default {
   display: flex;
   flex-direction: column;
   gap: 10px;
+}
+
+.mobile-advanced-toggle {
+  display: none;
+}
+
+.mobile-hint-toggle,
+.mobile-hint-panel {
+  display: none;
 }
 
 .form-input {
@@ -1429,6 +1467,270 @@ export default {
 
   &:hover {
     text-decoration: underline;
+  }
+}
+
+@media (max-width: 992px) {
+  .welcome {
+    min-width: 0;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .operation-bar {
+    padding: 12px 12px 4px;
+  }
+
+  .page-title {
+    font-size: 20px;
+  }
+
+  .main-wrapper {
+    margin: 8px;
+    height: auto;
+    min-height: calc(100vh - 120px);
+    border-radius: 20px;
+  }
+
+  .content-panel {
+    border-radius: 20px;
+  }
+
+  .content-area {
+    min-width: 0;
+  }
+
+  ::v-deep .config-card > .el-card__body {
+    padding: 14px 12px 96px;
+  }
+
+  .config-header {
+    align-items: flex-start;
+    gap: 10px;
+    padding: 0 0 10px;
+  }
+
+  .header-icon {
+    width: 38px;
+    height: 38px;
+    flex: 0 0 auto;
+  }
+
+  .header-icon img {
+    width: 16px;
+    height: 16px;
+  }
+
+  .header-title {
+    flex: 1;
+    min-width: 0;
+    font-size: 18px;
+    line-height: 1.2;
+    margin-top: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .mobile-hint-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-top: 8px;
+    color: #8b7cf6;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .mobile-hint-toggle .el-icon-arrow-down {
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-hint-toggle .el-icon-arrow-down.is-open {
+    transform: rotate(180deg);
+  }
+
+  .mobile-hint-panel {
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    margin: 2px 0 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(234, 223, 244, 0.92);
+    color: #7f7890;
+    font-size: 12px;
+    line-height: 1.5;
+  }
+
+  .mobile-hint-panel img {
+    width: 15px;
+    height: 15px;
+    margin-top: 2px;
+    flex: 0 0 auto;
+  }
+
+  .divider {
+    margin-top: 2px;
+  }
+
+  .form-content {
+    padding: 14px 0 6px;
+  }
+
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .form-column {
+    gap: 4px;
+  }
+
+  .model-row {
+    flex-direction: column;
+    gap: 0;
+    margin-bottom: 0;
+  }
+
+  .mobile-advanced-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 4px 0 10px;
+    padding: 10px 12px;
+    border-radius: 12px;
+    background: rgba(248, 241, 255, 0.72);
+    border: 1px solid rgba(234, 223, 244, 0.9);
+    cursor: pointer;
+  }
+
+  .mobile-advanced-title {
+    color: #4c4560;
+    font-size: 13px;
+    font-weight: 700;
+  }
+
+  .mobile-advanced-action {
+    color: #8b7cf6;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .mobile-advanced-action .el-icon-arrow-down {
+    transition: transform 0.2s ease;
+  }
+
+  .mobile-advanced-action .el-icon-arrow-down.is-open {
+    transform: rotate(180deg);
+  }
+
+  .model-row .model-item {
+    margin-bottom: 10px;
+  }
+
+  .template-container {
+    gap: 6px;
+  }
+
+  .template-item {
+    height: 36px;
+    line-height: 36px;
+    min-width: 52px;
+    padding: 0 12px;
+  }
+
+  .model-select-wrapper {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 10px;
+  }
+
+  .function-icons {
+    margin-left: 0;
+    padding-left: 0;
+    width: 100%;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .chat-history-options {
+    min-width: 0;
+    width: 100%;
+    justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .chat-history-options ::v-deep .el-radio-group {
+    display: inline-flex;
+    white-space: nowrap;
+  }
+
+  .header-actions {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 40;
+    margin-left: 0;
+    padding: 10px 12px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 250, 249, 0.96);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid rgba(234, 223, 244, 0.96);
+    box-shadow: 0 -8px 24px rgba(139, 124, 246, 0.12);
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    gap: 8px;
+  }
+
+  .header-actions .hint-text {
+    display: none;
+  }
+
+  .header-actions .save-btn,
+  .header-actions .reset-btn {
+    width: 100%;
+    height: 42px;
+    border-radius: 999px;
+    padding: 0 12px;
+    font-size: 14px;
+  }
+
+  .header-actions .custom-close-btn {
+    width: 42px;
+    height: 42px;
+    min-width: 42px;
+    margin-left: 0;
+    font-size: 24px;
+    align-self: center;
+  }
+
+  .edit-function-btn {
+    min-height: 36px;
+    padding: 8px 14px;
+  }
+
+  .context-provider-item {
+    margin-bottom: 6px;
+  }
+
+  .context-provider-item ::v-deep .el-form-item__content > div {
+    flex-direction: column;
+    align-items: flex-start !important;
+    gap: 8px;
+  }
+
+  .doc-link {
+    display: inline-block;
+    margin-left: 0;
+    margin-top: 4px;
   }
 }
 </style>
