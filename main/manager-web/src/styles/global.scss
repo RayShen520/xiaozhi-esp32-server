@@ -1,4 +1,20 @@
 // 覆盖 autofill 样式
+:root {
+  --xr-primary: #8b7cf6;
+  --xr-primary-hover: #7a6ae8;
+  --xr-primary-active: #6959d6;
+  --xr-soft-purple: #f8f1ff;
+  --xr-soft-pink: #ffeef3;
+  --xr-soft-warm: #fff8f6;
+  --xr-surface: #ffffff;
+  --xr-surface-alt: #fffaf9;
+  --xr-border: #eadff4;
+  --xr-text-main: #4b4453;
+  --xr-text-sub: #8a8394;
+  --xr-shadow: 0 10px 30px rgba(139, 124, 246, 0.14);
+  --xr-hero-gradient: linear-gradient(145deg, #fff8f6 0%, #f8f1ff 48%, #ffeef3 100%);
+}
+
 input:-webkit-autofill,
 input:-webkit-autofill:hover,
 input:-webkit-autofill:focus,
@@ -19,6 +35,494 @@ select:-webkit-autofill:focus {
 
 .el-icon-video-play, .el-icon-video-pause { 
   font-size: 18px !important;
+}
+
+body,
+#app {
+  background: var(--xr-soft-warm);
+  color: var(--xr-text-main);
+}
+
+.welcome {
+  background: var(--xr-hero-gradient) !important;
+  color: var(--xr-text-main);
+}
+
+.main-wrapper {
+  background: rgba(255, 250, 249, 0.72) !important;
+  border: 1px solid rgba(234, 223, 244, 0.9);
+  box-shadow: var(--xr-shadow) !important;
+}
+
+.content-panel {
+  border-color: var(--xr-border) !important;
+  background: rgba(255, 252, 254, 0.72) !important;
+}
+
+.content-area,
+.device-card,
+.el-card,
+.search-history-dropdown {
+  background: var(--xr-surface) !important;
+}
+
+.page-title,
+.login-text,
+.hellow-text,
+.nav-text,
+.el-user-dropdown,
+.search-history-item,
+.el-dropdown-link,
+.el-dropdown-menu__item {
+  color: var(--xr-text-main) !important;
+}
+
+.login-welcome,
+.hi-hint,
+.current-language-text,
+.search-history-header,
+.clear-history-btn,
+.custom-pagination .total-text,
+.footer {
+  color: var(--xr-text-sub) !important;
+}
+
+.el-button--primary,
+.login-btn,
+.btn-search,
+.custom-pagination .pagination-btn.active,
+.ctrl_btn .el-button--primary,
+.send-captcha-btn,
+.btn-next {
+  background: var(--xr-primary) !important;
+  border-color: var(--xr-primary) !important;
+  color: #fff !important;
+}
+
+.el-button--primary:hover,
+.el-button--primary:focus,
+.btn-search:hover,
+.btn-search:focus,
+.send-captcha-btn:hover,
+.send-captcha-btn:focus,
+.btn-next:hover {
+  background: var(--xr-primary-hover) !important;
+  border-color: var(--xr-primary-hover) !important;
+}
+
+.el-button--primary:active,
+.btn-search:active,
+.send-captcha-btn:active,
+.btn-next:active {
+  background: var(--xr-primary-active) !important;
+  border-color: var(--xr-primary-active) !important;
+}
+
+.ctrl_btn .el-button--success {
+  background: linear-gradient(135deg, #f6b7c1, #f7c9a8) !important;
+  color: #fff !important;
+  border-color: transparent !important;
+}
+
+.ctrl_btn .el-button--danger {
+  background: #ee8d8d !important;
+  border-color: #ee8d8d !important;
+}
+
+.custom-pagination .pagination-btn:first-child,
+.custom-pagination .pagination-btn:nth-child(2),
+.custom-pagination .pagination-btn:nth-last-child(2),
+.custom-pagination .pagination-btn:nth-child(3),
+.custom-pagination .pagination-btn:not(:first-child):not(:nth-child(3)):not(:nth-child(2)):not(:nth-last-child(2)) {
+  background: var(--xr-soft-purple) !important;
+  border-color: var(--xr-border) !important;
+  color: var(--xr-text-main) !important;
+}
+
+.custom-pagination .pagination-btn:first-child:hover,
+.custom-pagination .pagination-btn:nth-child(2):hover,
+.custom-pagination .pagination-btn:nth-last-child(2):hover,
+.custom-pagination .pagination-btn:nth-child(3):hover,
+.custom-pagination .pagination-btn:not(:first-child):not(:nth-child(3)):not(:nth-child(2)):not(:nth-last-child(2)):hover {
+  background: #f3e8ff !important;
+}
+
+.page-size-select .el-input__inner,
+.page-size-select-en .el-input__inner,
+.search-input .el-input__inner,
+.custom-search-input .el-input__inner {
+  background: var(--xr-surface-alt) !important;
+  border-color: var(--xr-border) !important;
+  color: var(--xr-text-main) !important;
+}
+
+.page-size-select .el-input__inner:hover,
+.page-size-select-en .el-input__inner:hover,
+.search-input .el-input__inner:hover,
+.custom-search-input .el-input__inner:hover {
+  border-color: #d9caeb !important;
+}
+
+.page-size-select .el-input__suffix,
+.page-size-select-en .el-input__suffix {
+  background: transparent !important;
+}
+
+.page-size-select .el-icon-arrow-up:before,
+.page-size-select-en .el-icon-arrow-up:before {
+  border-top-color: var(--xr-text-sub) !important;
+}
+
+.el-input__inner,
+.el-textarea__inner,
+.custom-search-input .el-input__inner {
+  border-color: var(--xr-border) !important;
+  color: var(--xr-text-main) !important;
+}
+
+.el-input__inner:focus,
+.el-textarea__inner:focus,
+.el-select .el-input.is-focus .el-input__inner,
+.el-select .el-input__inner:focus {
+  border-color: var(--xr-primary) !important;
+}
+
+.el-checkbox__input.is-checked .el-checkbox__inner,
+.el-radio__input.is-checked .el-radio__inner,
+.el-switch.is-checked .el-switch__core,
+.el-pagination.is-background .el-pager li:not(.disabled).active,
+.el-tabs__active-bar {
+  background-color: var(--xr-primary) !important;
+  border-color: var(--xr-primary) !important;
+}
+
+.el-checkbox__input.is-checked + .el-checkbox__label,
+.el-radio__input.is-checked + .el-radio__label,
+.el-tabs__item.is-active,
+.el-select-dropdown__item.selected,
+.el-button--text,
+.clear-history-btn:hover,
+.feature-checkbox .el-checkbox__input.is-checked + .el-checkbox__label {
+  color: var(--xr-primary) !important;
+}
+
+.el-loading-spinner .path,
+.loader-spinner .path,
+svg .spinner-path {
+  stroke: var(--xr-primary) !important;
+}
+
+.transparent-table,
+.transparent-table .el-table__header th,
+.transparent-table .el-table__body tr td,
+.transparent-table .el-table__body-wrapper,
+.transparent-table .el-table__fixed,
+.transparent-table .el-table__fixed-right {
+  background: var(--xr-surface) !important;
+}
+
+.transparent-table .el-table__header th {
+  color: var(--xr-text-main) !important;
+}
+
+.transparent-table .el-table__row:hover > td,
+.el-table .el-table__row:hover > td {
+  background: #fff7fb !important;
+}
+
+.transparent-table .el-button--text,
+.el-icon-edit,
+.doc-link,
+.play-button,
+.template-item,
+.icon-dot,
+.header-actions .reset-btn,
+.chat-history-options .el-radio-button .el-radio-button__inner:hover {
+  color: var(--xr-primary) !important;
+}
+
+.template-item,
+.icon-dot,
+.edit-function-btn,
+.header-actions .reset-btn {
+  background: var(--xr-soft-purple) !important;
+  border-color: var(--xr-border) !important;
+}
+
+.template-item:hover,
+.edit-function-btn:hover,
+.header-actions .reset-btn:hover {
+  background: #f2e7ff !important;
+}
+
+.edit-function-btn.active-btn,
+.header-actions .save-btn,
+.chat-history-options .el-radio-button.is-active .el-radio-button__inner,
+.custom-close-btn:hover {
+  background: var(--xr-primary) !important;
+  border-color: var(--xr-primary) !important;
+  color: #fff !important;
+}
+
+.config-header,
+.header-actions .hint-text,
+.voice-config-title,
+.summary-main,
+.action-title,
+.mode-title,
+.agent-name,
+.account-name {
+  color: var(--xr-text-main) !important;
+}
+
+.header-icon {
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1) !important;
+}
+
+.divider {
+  background: #f0e5f7 !important;
+}
+
+.header-title,
+.feature-name,
+.group-title,
+.description-item .el-form-item__label,
+.el-form-item__label,
+.dialog-subtitle,
+.provider-title {
+  color: var(--xr-text-main) !important;
+}
+
+.feature-description,
+.description-item .el-textarea .el-input__count,
+.total-text,
+.el-form-item__content,
+.dialog-tip,
+.provider-subtitle {
+  color: var(--xr-text-sub) !important;
+}
+
+.btn-select-all,
+.reset-btn,
+.dialog-btn.cancel-btn,
+.dialog-btn[style*='e6ebff'],
+.dialog-btn[style*='adbdff'],
+.dialog-btn[style*='5778ff'][style*='cancel'],
+.dialog-footer .el-button:not(.el-button--primary) {
+  background: var(--xr-soft-purple) !important;
+  color: var(--xr-primary) !important;
+  border-color: var(--xr-border) !important;
+}
+
+.btn-select-all:hover,
+.reset-btn:hover,
+.dialog-btn.cancel-btn:hover,
+.dialog-footer .el-button:not(.el-button--primary):hover {
+  background: #f2e7ff !important;
+}
+
+.save-btn,
+.dialog-btn:not(.cancel-btn),
+.dialog-footer .el-button--primary,
+.ctrl_btn .el-button--primary,
+.feature-checkbox .el-checkbox__input.is-checked .el-checkbox__inner {
+  background: var(--xr-primary) !important;
+  border-color: var(--xr-primary) !important;
+  color: #fff !important;
+}
+
+.save-btn:hover,
+.dialog-btn:not(.cancel-btn):hover,
+.dialog-footer .el-button--primary:hover {
+  background: var(--xr-primary-hover) !important;
+  border-color: var(--xr-primary-hover) !important;
+}
+
+.custom-close-btn {
+  color: #c8bed6 !important;
+  border-color: #dbcde9 !important;
+}
+
+.feature-card-item,
+.function-item,
+.provider-card,
+.voice-card,
+.params-card,
+.feature-card {
+  border-color: var(--xr-border) !important;
+  background: rgba(255, 255, 255, 0.98) !important;
+  box-shadow: 0 10px 24px rgba(139, 124, 246, 0.06) !important;
+}
+
+.feature-card-item:hover,
+.function-item:hover,
+.provider-card:hover,
+.voice-card:hover {
+  border-color: #c9b4f3 !important;
+  box-shadow: 0 14px 28px rgba(139, 124, 246, 0.12) !important;
+}
+
+.feature-card-item.feature-enabled,
+.function-item.active,
+.provider-card.active,
+.voice-card.active,
+.voice-card.selected {
+  border-color: var(--xr-primary) !important;
+  background: linear-gradient(180deg, #fffafd 0%, #f8f1ff 100%) !important;
+  box-shadow: 0 16px 30px rgba(139, 124, 246, 0.16) !important;
+}
+
+.group-title {
+  border-left-color: var(--xr-primary) !important;
+}
+
+.feature-groups-container::before {
+  background: #eadff4 !important;
+}
+
+.onboarding-wrap {
+  background:
+    radial-gradient(1200px 600px at 10% -10%, rgba(246, 183, 193, 0.18), transparent 55%),
+    radial-gradient(1000px 500px at 110% 0%, rgba(139, 124, 246, 0.14), transparent 50%),
+    linear-gradient(180deg, #fff8f6 0%, #f8f1ff 45%, #fff4f2 100%) !important;
+}
+
+.onboarding-header .header-logo .brand,
+.step-title,
+.voice-card .voice-name,
+.summary-card .summary-row .s-value,
+.agent-list .agent-item .agent-name,
+.mode-card .mode-title,
+.action-card .action-title {
+  color: var(--xr-text-main) !important;
+}
+
+.onboarding-header .step-badge,
+.onboarding-header .account-pill {
+  background: rgba(255, 255, 255, 0.94) !important;
+  border-color: var(--xr-border) !important;
+  box-shadow: 0 8px 22px rgba(139, 124, 246, 0.10) !important;
+}
+
+.onboarding-header .step-badge,
+.onboarding-header .account-label,
+.voice-config-hint,
+.step-desc,
+.mode-card .mode-subtitle,
+.action-card .action-desc,
+.summary-card .summary-row .s-label,
+.agent-list .agent-item .agent-id,
+.agent-list .agent-item .agent-status.unbound,
+.empty-state,
+.empty-tip,
+.loading-area {
+  color: var(--xr-text-sub) !important;
+}
+
+.progress-track {
+  background: #f2e7ff !important;
+}
+
+.progress-track .progress-fill,
+.btn-next,
+.chip-group .chip.active,
+.agent-list .agent-item .agent-check.active,
+.header-actions .save-btn {
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1) !important;
+  border-color: #8b7cf6 !important;
+  box-shadow: 0 10px 24px rgba(139, 124, 246, 0.22) !important;
+}
+
+.step-panel,
+.summary-card,
+.existing-summary-card,
+.mode-card,
+.action-card,
+.voice-list .voice-card,
+.agent-list .agent-item,
+.persona-collapse,
+.hint-collapse {
+  border-color: var(--xr-border) !important;
+  box-shadow: 0 12px 30px rgba(139, 124, 246, 0.08) !important;
+}
+
+.step-panel,
+.summary-card,
+.voice-list .voice-card,
+.mode-card,
+.action-card,
+.agent-list .agent-item,
+.code-inputs .code-box,
+.chip-group .chip,
+.btn-skip,
+.persona-collapse,
+.hint-collapse,
+.existing-summary-card,
+.growth-tip {
+  background: rgba(255, 255, 255, 0.96) !important;
+}
+
+.step-panel .step-kicker {
+  color: #7a6ae8 !important;
+  background: rgba(139, 124, 246, 0.10) !important;
+  border-color: #eadff4 !important;
+}
+
+.step-panel .main-input .el-input__inner,
+.voice-form-row .el-input__inner,
+.persona-form .el-input__inner,
+.persona-form .el-textarea__inner,
+.persona-form .el-select .el-input__inner,
+.code-inputs .code-box,
+.persona-collapse .el-collapse-item__header,
+.hint-collapse .el-collapse-item__header {
+  border-color: var(--xr-border) !important;
+}
+
+.step-panel .main-input .el-input__inner,
+.voice-form-row .el-input__inner,
+.persona-form .el-input__inner,
+.persona-form .el-textarea__inner,
+.persona-form .el-select .el-input__inner {
+  box-shadow: 0 2px 10px rgba(139, 124, 246, 0.08) !important;
+}
+
+.code-inputs .code-box:focus,
+.voice-list .voice-card:hover,
+.voice-list .voice-card.selected,
+.mode-card:hover,
+.action-card:hover,
+.agent-list .agent-item:hover,
+.agent-list .agent-item.active,
+.chip-group .chip:hover:not(.active) {
+  border-color: var(--xr-primary) !important;
+}
+
+.voice-list .voice-card.selected,
+.agent-list .agent-item.active,
+.growth-tip,
+.existing-summary-card,
+.hint-collapse,
+.persona-collapse {
+  background: linear-gradient(180deg, #fffafd 0%, #f8f1ff 100%) !important;
+}
+
+.growth-tip,
+.existing-summary-card .summary-sub,
+.persona-form .form-row .form-help,
+.agent-list .agent-item .agent-status.bound {
+  color: var(--xr-text-sub) !important;
+}
+
+.hint-collapse .el-collapse-item__header,
+.persona-collapse .el-collapse-item__header,
+.btn-skip,
+.chip-group .chip:hover:not(.active) {
+  color: var(--xr-primary) !important;
+}
+
+.btn-skip {
+  border-color: var(--xr-border) !important;
 }
 
 @media (max-width: 992px) {

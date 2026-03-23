@@ -1068,13 +1068,13 @@ export default {
 .onboarding-wrap {
   min-height: 100vh;
   background:
-    radial-gradient(1200px 600px at 10% -10%, rgba(87, 120, 255, 0.15), transparent 55%),
-    radial-gradient(1000px 500px at 110% 0%, rgba(123, 94, 167, 0.14), transparent 50%),
-    linear-gradient(180deg, #f3f6ff 0%, #f8faff 45%, #f4f7ff 100%);
+    radial-gradient(1200px 600px at 10% -10%, rgba(246, 183, 193, 0.18), transparent 55%),
+    radial-gradient(1000px 500px at 110% 0%, rgba(139, 124, 246, 0.14), transparent 50%),
+    linear-gradient(180deg, #fff8f6 0%, #f8f1ff 45%, #fff4f2 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 20px 16px 40px;
+  padding: 24px 16px 44px;
 }
 
 .onboarding-header {
@@ -1163,8 +1163,8 @@ export default {
 .progress-track {
   width: 100%;
   max-width: 980px;
-  height: 8px;
-  background: rgba(222, 230, 250, 0.95);
+  height: 10px;
+  background: rgba(242, 231, 255, 0.96);
   margin: 4px 0 18px;
   border-radius: 999px;
   overflow: hidden;
@@ -1172,9 +1172,9 @@ export default {
 
   .progress-fill {
     height: 100%;
-    background: linear-gradient(90deg, #4e6df6, #6f67f7 55%, #7b5ea7);
+    background: linear-gradient(90deg, #8b7cf6, #f6b7c1 55%, #d99de5);
     transition: width 0.4s ease;
-    box-shadow: 0 6px 14px rgba(87, 120, 255, 0.35);
+    box-shadow: 0 8px 18px rgba(139, 124, 246, 0.26);
   }
 }
 
@@ -1189,21 +1189,22 @@ export default {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 36px;
-  background: rgba(255, 255, 255, 0.94);
-  border: 1px solid #e3eaff;
-  border-radius: 24px;
+  padding: 42px 40px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 249, 251, 0.95) 100%);
+  border: 1px solid rgba(234, 223, 244, 0.94);
+  border-radius: 32px;
   box-shadow:
-    0 12px 38px rgba(34, 66, 161, 0.10),
-    0 2px 8px rgba(87, 120, 255, 0.08);
-  backdrop-filter: blur(5px);
+    0 24px 54px rgba(139, 124, 246, 0.12),
+    0 6px 18px rgba(246, 183, 193, 0.08);
+  backdrop-filter: blur(12px);
   animation: fadeIn 0.3s ease;
   max-width: 780px;
   margin: 0 auto;
 
   .step-icon {
-    font-size: 54px;
-    margin-bottom: 14px;
+    font-size: 62px;
+    margin-bottom: 18px;
+    filter: drop-shadow(0 10px 18px rgba(139, 124, 246, 0.14));
   }
 
   .done-bounce {
@@ -1211,7 +1212,7 @@ export default {
   }
 
   .step-title {
-    font-size: 30px;
+    font-size: 34px;
     font-weight: 800;
     color: #1f2a44;
     margin: 0 0 8px;
@@ -1221,9 +1222,9 @@ export default {
 
   .step-kicker {
     font-size: 12px;
-    color: #5f73b7;
-    background: rgba(87, 120, 255, 0.12);
-    border: 1px solid #d5dfff;
+    color: #7a6ae8;
+    background: rgba(139, 124, 246, 0.10);
+    border: 1px solid #eadff4;
     border-radius: 999px;
     padding: 4px 10px;
     margin: 0 0 12px;
@@ -1232,7 +1233,7 @@ export default {
   }
 
   .step-desc {
-    font-size: 15px;
+    font-size: 16px;
     color: #697289;
     text-align: center;
     margin: 0 0 26px;
@@ -1247,12 +1248,12 @@ export default {
 
     ::v-deep .el-input__inner {
       font-size: 18px;
-      height: 54px;
-      line-height: 54px;
-      border-radius: 14px;
+      height: 58px;
+      line-height: 58px;
+      border-radius: 18px;
       text-align: center;
-      border: 1px solid #d8e1ff;
-      box-shadow: 0 2px 10px rgba(87, 120, 255, 0.08);
+      border: 1px solid #eadff4;
+      box-shadow: 0 8px 18px rgba(139, 124, 246, 0.08);
     }
   }
 }
@@ -1260,14 +1261,14 @@ export default {
 .btn-next {
   width: 100%;
   max-width: 540px;
-  height: 50px;
+  height: 54px;
   font-size: 16px;
-  border-radius: 14px;
-  background: linear-gradient(135deg, #4e6df6, #6f67f7 60%, #7c5dab);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1 65%, #d99de5);
   border: none;
   margin-top: 8px;
-  font-weight: 600;
-  box-shadow: 0 10px 20px rgba(87, 120, 255, 0.28);
+  font-weight: 700;
+  box-shadow: 0 16px 30px rgba(139, 124, 246, 0.22);
 
   &:hover {
     opacity: 0.96;
@@ -1279,12 +1280,12 @@ export default {
   width: 100%;
   max-width: 540px;
   margin-top: 12px;
-  height: 42px;
+  height: 46px;
   font-size: 14px;
-  border-radius: 12px;
-  color: #6d7890;
-  border-color: #d3dcf9;
-  background: transparent;
+  border-radius: 999px;
+  color: #8b7cf6;
+  border-color: #eadff4;
+  background: rgba(255, 255, 255, 0.92);
 }
 
 // 6位验证码输入
@@ -1308,8 +1309,8 @@ export default {
     transition: all 0.2s;
 
     &:focus {
-      border-color: #5778ff;
-      box-shadow: 0 0 0 4px rgba(87, 120, 255, 0.15);
+      border-color: #8b7cf6;
+      box-shadow: 0 0 0 4px rgba(139, 124, 246, 0.15);
     }
   }
 }
@@ -1423,13 +1424,13 @@ export default {
     user-select: none;
 
     &.active {
-      background: linear-gradient(135deg, #5778ff, #6f67f7);
-      border-color: #5778ff;
+      background: linear-gradient(135deg, #8b7cf6, #c47fd4);
+      border-color: #8b7cf6;
       color: #fff;
-      box-shadow: 0 6px 16px rgba(87, 120, 255, 0.22);
+      box-shadow: 0 6px 16px rgba(139, 124, 246, 0.28);
     }
 
-    &:hover:not(.active) { border-color: #5778ff; color: #5778ff; }
+    &:hover:not(.active) { border-color: #8b7cf6; color: #8b7cf6; }
   }
 }
 
@@ -1477,13 +1478,13 @@ export default {
     }
 
     &:hover {
-      border-color: #5778ff;
-      box-shadow: 0 8px 18px rgba(87, 120, 255, 0.12);
+      border-color: #8b7cf6;
+      box-shadow: 0 8px 18px rgba(139, 124, 246, 0.14);
     }
 
     &.selected {
-      border-color: #5778ff;
-      background: #f0f4ff;
+      border-color: #8b7cf6;
+      background: #f5f2ff;
     }
   }
 }
@@ -1521,11 +1522,11 @@ export default {
   width: 100%;
   max-width: 620px;
   background: #fff;
-  border-radius: 18px;
-  border: 1px solid #e3e9ff;
+  border-radius: 22px;
+  border: 1px solid #eadff4;
   padding: 20px;
   margin: 20px 0 28px;
-  box-shadow: 0 8px 24px rgba(87, 120, 255, 0.12);
+  box-shadow: 0 16px 32px rgba(139, 124, 246, 0.10);
 
   .summary-row {
     display: flex;
@@ -1556,9 +1557,9 @@ export default {
 .existing-summary-card {
   width: 100%;
   max-width: 620px;
-  border: 1px solid #dfe7ff;
-  background: linear-gradient(180deg, #fbfcff 0%, #f4f7ff 100%);
-  border-radius: 16px;
+  border: 1px solid #eadff4;
+  background: linear-gradient(180deg, #fffafd 0%, #f8f1ff 100%);
+  border-radius: 22px;
   padding: 16px 18px;
   margin: 4px 0 18px;
   display: flex;
@@ -1600,17 +1601,17 @@ export default {
 }
 
 .action-card {
-  padding: 20px 16px;
-  border-radius: 18px;
-  border: 2px solid #e2e8ff;
+  padding: 22px 18px;
+  border-radius: 22px;
+  border: 2px solid #eadff4;
   background: #fff;
   cursor: pointer;
   transition: all 0.2s;
   text-align: center;
 
   &:hover {
-    border-color: #6a78ff;
-    box-shadow: 0 10px 24px rgba(87, 120, 255, 0.14);
+    border-color: #8b7cf6;
+    box-shadow: 0 16px 30px rgba(139, 124, 246, 0.14);
     transform: translateY(-2px);
   }
 
@@ -1655,16 +1656,16 @@ export default {
     align-items: center;
     justify-content: center;
     padding: 30px 18px;
-    border: 2px solid #e1e7fb;
-    border-radius: 18px;
+    border: 2px solid #eadff4;
+    border-radius: 22px;
     background: #fff;
     cursor: pointer;
     transition: all 0.2s;
     user-select: none;
 
     &:hover {
-      border-color: #5778ff;
-      box-shadow: 0 10px 24px rgba(87, 120, 255, 0.18);
+      border-color: #8b7cf6;
+      box-shadow: 0 16px 30px rgba(139, 124, 246, 0.16);
       transform: translateY(-2px);
     }
 
@@ -1725,13 +1726,13 @@ export default {
     transition: all 0.15s;
 
     &:hover {
-      border-color: #5778ff;
-      background: #f8f9ff;
+      border-color: #8b7cf6;
+      background: #f9f7ff;
     }
 
     &.active {
-      border-color: #5778ff;
-      background: #f0f4ff;
+      border-color: #8b7cf6;
+      background: #f3f0ff;
     }
 
     .agent-avatar {
@@ -1801,8 +1802,8 @@ export default {
       transition: all 0.2s;
 
       &.active {
-        border-color: #5778ff;
-        background: #5778ff;
+        border-color: #8b7cf6;
+        background: linear-gradient(135deg, #8b7cf6, #c47fd4);
       }
 
       &.active::after {
@@ -1834,7 +1835,7 @@ export default {
 
 ::v-deep .el-input__inner:focus,
 ::v-deep .el-textarea__inner:focus {
-  border-color: #5778ff;
+  border-color: #8b7cf6;
 }
 
 @keyframes fadeIn {

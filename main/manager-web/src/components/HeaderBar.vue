@@ -655,11 +655,13 @@ export default {
 
 <style lang="scss" scoped>
 .header {
-  background: #f6fcfe66;
-  border: 1px solid #fff;
-  height: 63px !important;
+  background: rgba(255, 252, 253, 0.78);
+  backdrop-filter: blur(18px);
+  border: 1px solid rgba(234, 223, 244, 0.88);
+  border-radius: 0 0 24px 24px;
+  box-shadow: 0 14px 30px rgba(139, 124, 246, 0.08);
+  height: 78px !important;
   min-width: 900px;
-  /* 设置最小宽度防止过度压缩 */
   overflow: visible;
 }
 
@@ -668,7 +670,7 @@ export default {
   justify-content: space-between;
   align-items: center;
   height: 100%;
-  padding: 0 10px;
+  padding: 0 22px;
 }
 
 .header-left {
@@ -680,54 +682,60 @@ export default {
 }
 
 .logo-img {
-  width: 42px;
-  height: 42px;
+  width: 48px;
+  height: 48px;
+  filter: drop-shadow(0 8px 16px rgba(139, 124, 246, 0.18));
 }
 
 .brand-img {
-  height: 20px;
+  height: 24px;
 }
 
 .header-center {
   display: flex;
   align-items: center;
-  gap: 25px;
+  gap: 12px;
   position: absolute;
   left: 50%;
   transform: translateX(-50%);
+  padding: 6px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.66);
+  border: 1px solid rgba(234, 223, 244, 0.92);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
 }
 
 .header-right {
   display: flex;
   align-items: center;
-  gap: 7px;
+  gap: 10px;
   min-width: 300px;
   justify-content: flex-end;
 }
 
 .equipment-management {
-  height: 30px;
-  border-radius: 15px;
-  background: #deeafe;
+  min-height: 42px;
+  border-radius: 999px;
+  background: transparent;
   display: flex;
   justify-content: center;
   font-size: 14px;
-  font-weight: 500;
-  gap: 7px;
-  color: #3d4566;
+  font-weight: 600;
+  gap: 8px;
+  color: #4b4453;
   margin-left: 1px;
   align-items: center;
   transition: all 0.3s ease;
   cursor: pointer;
   flex-shrink: 0;
-  /* 防止导航按钮被压缩 */
-  padding: 0 15px;
+  padding: 0 16px;
   position: relative;
 }
 
 .equipment-management.active-tab {
-  background: #5778ff !important;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1) !important;
   color: #fff !important;
+  box-shadow: 0 12px 22px rgba(139, 124, 246, 0.24);
 }
 
 .equipment-management img {
@@ -736,9 +744,9 @@ export default {
 }
 
 .search-container {
-  margin-right: 5px;
-  flex: 0.9;
-  min-width: 60px;
+  margin-right: 6px;
+  flex: 0 1 300px;
+  min-width: 220px;
   max-width: none;
 }
 
@@ -752,11 +760,11 @@ export default {
   left: 0;
   right: 0;
   background: white;
-  border: 1px solid #e4e6ef;
-  border-radius: 4px;
-  box-shadow: 0 2px 12px 0 rgba(0, 0, 0, 0.1);
+  border: 1px solid #eadff4;
+  border-radius: 18px;
+  box-shadow: 0 18px 40px rgba(139, 124, 246, 0.16);
   z-index: 1000;
-  margin-top: 2px;
+  margin-top: 8px;
 }
 
 .search-history-header {
@@ -796,7 +804,7 @@ export default {
 }
 
 .search-history-item:hover {
-  background-color: #f5f7fa;
+  background-color: #f8f1ff;
 }
 
 .clear-item-icon {
@@ -812,7 +820,7 @@ export default {
   align-items: center;
   gap: 7px;
   height: 100%;
-  padding: 0 15px;
+  padding: 0 16px;
 }
 
 .search-history-item:hover .clear-item-icon {
@@ -824,22 +832,22 @@ export default {
 }
 
 .custom-search-input>>>.el-input__inner {
-  height: 18px;
-  border-radius: 9px;
-  background-color: #fff;
-  border: 1px solid #e4e6ef;
-  padding-left: 8px;
-  font-size: 9px;
-  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  height: 42px;
+  border-radius: 999px;
+  background-color: rgba(255, 255, 255, 0.92);
+  border: 1px solid #eadff4;
+  padding-left: 16px;
+  font-size: 13px;
+  box-shadow: 0 10px 22px rgba(139, 124, 246, 0.08);
   width: 100%;
 }
 
 .search-icon {
   cursor: pointer;
-  color: #909399;
-  margin-right: 3px;
-  font-size: 9px;
-  line-height: 18px;
+  color: #8a8394;
+  margin-right: 8px;
+  font-size: 14px;
+  line-height: 42px;
 }
 
 .custom-search-input::v-deep .el-input__suffix-inner {
@@ -849,13 +857,18 @@ export default {
 }
 
 .avatar-img {
-  width: 21px;
-  height: 21px;
+  width: 34px;
+  height: 34px;
   flex-shrink: 0;
   cursor: pointer;
+  filter: drop-shadow(0 8px 16px rgba(139, 124, 246, 0.16));
 }
 .el-user-dropdown {
   cursor: pointer;
+  padding: 8px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(234, 223, 244, 0.88);
 }
 
 /* 导航文本样式 - 支持中英文换行 */
@@ -882,7 +895,8 @@ export default {
   .header {
     min-width: 0;
     height: auto !important;
-    padding: 8px 0;
+    padding: 10px 0;
+    border-radius: 0 0 18px 18px;
   }
 
   .header-container {
@@ -898,7 +912,7 @@ export default {
   }
 
   .brand-img {
-    height: 18px;
+    height: 20px;
     max-width: 120px;
     object-fit: contain;
   }
@@ -925,17 +939,22 @@ export default {
     width: 100%;
     overflow-x: auto;
     overflow-y: hidden;
-    padding-bottom: 4px;
+    padding: 0 0 4px;
     gap: 8px;
     justify-content: flex-start;
     scrollbar-width: thin;
+    background: transparent;
+    border: none;
+    box-shadow: none;
   }
 
   .equipment-management {
-    height: 28px;
+    min-height: 34px;
     padding: 0 10px;
     gap: 4px;
-    border-radius: 14px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.66);
+    border: 1px solid rgba(234, 223, 244, 0.88);
   }
 
   .equipment-management img {
@@ -966,7 +985,7 @@ export default {
   min-width: 60px;
   padding: 8px 20px;
   font-size: 14px;
-  color: #606266;
+  color: #4b4453;
   white-space: nowrap;
 }
 

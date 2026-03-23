@@ -103,7 +103,7 @@
                 font-weight: 400;
                 font-size: 14px;
                 text-align: left;
-                color: #5778ff;
+                color: #8b7cf6;
                 display: flex;
                 justify-content: space-between;
                 margin-top: 20px;
@@ -133,11 +133,11 @@
           </div>
           <div style="font-size: 14px; color: #979db1">
             {{ $t("login.agreeTo") }}
-            <div style="display: inline-block; color: #5778ff; cursor: pointer">
+            <div style="display: inline-block; color: #8b7cf6; cursor: pointer">
               {{ $t("login.userAgreement") }}
             </div>
             {{ $t("login.and") }}
-            <div style="display: inline-block; color: #5778ff; cursor: pointer">
+            <div style="display: inline-block; color: #8b7cf6; cursor: pointer">
               {{ $t("login.privacyPolicy") }}
             </div>
           </div>
@@ -387,7 +387,7 @@ export default {
 };
 </script>
 <style lang="scss" scoped>
-@import "./auth.scss";
+@import "./auth-brand.scss";
 
 .login-type-container {
   margin: 10px 20px;
@@ -403,7 +403,7 @@ export default {
   margin-left: 4px;
   margin-right: 4px;
   font-size: 12px;
-  color: #3d4566;
+  color: #4b4453;
 }
 
 .language-dropdown {
@@ -420,18 +420,18 @@ export default {
 }
 
 :deep(.el-button--primary) {
-  background-color: #5778ff;
-  border-color: #5778ff;
+  background-color: #8b7cf6;
+  border-color: #8b7cf6;
 
   &:hover,
   &:focus {
-    background-color: #4a6ae8;
-    border-color: #4a6ae8;
+    background-color: #7a6ae8;
+    border-color: #7a6ae8;
   }
 
   &:active {
-    background-color: #3d5cd6;
-    border-color: #3d5cd6;
+    background-color: #6959d6;
+    border-color: #6959d6;
   }
 }
 </style>

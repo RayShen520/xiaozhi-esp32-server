@@ -434,13 +434,16 @@ export default {
 
 .main-wrapper {
   margin: 0 22px 5px 22px;
-  border-radius: 15px;
+  border-radius: 24px;
   min-height: calc(100vh - 24vh);
   height: auto;
   max-height: 80vh;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8px 32px rgba(139, 124, 246, 0.13), 0 2px 8px rgba(0,0,0,0.06);
   position: relative;
-  background: rgba(237, 242, 255, 0.5);
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.6);
   display: flex;
   flex-direction: column;
 }
@@ -450,9 +453,9 @@ export default {
   display: flex;
   overflow: hidden;
   height: 100%;
-  border-radius: 15px;
+  border-radius: 20px;
   background: transparent;
-  border: 1px solid #fff;
+  border: 1px solid rgba(255,255,255,0.7);
 }
 
 .content-area {

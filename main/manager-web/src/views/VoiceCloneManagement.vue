@@ -502,7 +502,7 @@ export default {
     position: relative;
     flex-direction: column;
     background-size: cover;
-    background: linear-gradient(to bottom right, #dce8ff, #e4eeff, #e6cbfd) center;
+    background: linear-gradient(135deg, #f0eaff 0%, #fce4ef 50%, #e8eeff 100%);
     -webkit-background-size: cover;
     -o-background-size: cover;
     overflow: hidden;
@@ -510,13 +510,16 @@ export default {
 
 .main-wrapper {
     margin: 5px 22px;
-    border-radius: 15px;
+    border-radius: 24px;
     min-height: calc(100vh - 24vh);
     height: auto;
     max-height: 80vh;
-    box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+    box-shadow: 0 8px 32px rgba(139, 124, 246, 0.13), 0 2px 8px rgba(0,0,0,0.06);
     position: relative;
-    background: rgba(237, 242, 255, 0.5);
+    background: rgba(255, 255, 255, 0.78);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6);
     display: flex;
     flex-direction: column;
 }
@@ -544,9 +547,15 @@ export default {
 }
 
 .btn-search {
-    background: linear-gradient(135deg, #6b8cff, #a966ff);
+    background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
     border: none;
     color: white;
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+    box-shadow: 0 4px 16px rgba(139, 124, 246, 0.28);
+    transition: all 0.2s;
+    &:hover { opacity: 0.88; box-shadow: 0 6px 20px rgba(139, 124, 246, 0.36); }
 }
 
 .content-panel {
@@ -554,9 +563,9 @@ export default {
     display: flex;
     overflow: hidden;
     height: 100%;
-    border-radius: 15px;
+    border-radius: 20px;
     background: transparent;
-    border: 1px solid #fff;
+    border: 1px solid rgba(255,255,255,0.7);
 }
 
 .content-area {
@@ -653,12 +662,12 @@ export default {
     }
 
     .pagination-btn.active {
-        background: #5f70f3 !important;
+        background: linear-gradient(135deg, #8b7cf6, #a78bf8) !important;
         color: #ffffff !important;
-        border-color: #5f70f3 !important;
+        border-color: #8b7cf6 !important;
 
         &:hover {
-            background: #6d7cf5 !important;
+            background: linear-gradient(135deg, #7a6be5, #9a7fe7) !important;
         }
     }
 }

@@ -3,7 +3,7 @@
     :show-close="false" class="center-dialog">
 
     <div style="margin: 0 18px; text-align: left; padding: 10px; border-radius: 10px;">
-      <div style="font-size: 30px; color: #3d4566; margin-top: -15px; margin-bottom: 20px; text-align: center;">
+      <div style="font-size: 30px; color: var(--xr-text-main); margin-top: -15px; margin-bottom: 20px; text-align: center;">
         {{ title }}
       </div>
 
@@ -33,7 +33,7 @@
           </el-form-item>
         </div>
 
-        <div style="font-size: 20px; font-weight: bold; color: #3d4566; margin-bottom: 15px;">
+        <div style="font-size: 20px; font-weight: bold; color: var(--xr-text-main); margin-bottom: 15px;">
           {{ $t('providerDialog.fieldConfig') }}
           <div style="display: inline-block; float: right;">
             <el-button type="primary" @click="addField" size="small" style="background: #5bc98c; border: none;"
@@ -41,7 +41,7 @@
               {{ $t('providerDialog.add') }}
             </el-button>
             <el-button type="primary" @click="toggleSelectAllFields" size="small"
-              style="background: #5f70f3; border: none; margin-left: 10px;">
+              style="background: var(--xr-primary); border: none; margin-left: 10px;">
               {{ isAllFieldsSelected ? $t('providerDialog.deselectAll') : $t('providerDialog.selectAll') }}
             </el-button>
             <el-button type="danger" @click="batchRemoveFields" size="small"
@@ -348,7 +348,9 @@ export default {
 <style lang="scss" scoped>
 ::v-deep .custom-dialog.el-dialog {
   margin-top: 0 !important;
-  border-radius: 20px !important;
+  border-radius: 28px !important;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.99) 0%, rgba(255, 249, 251, 0.97) 100%);
+  box-shadow: 0 28px 60px rgba(139, 124, 246, 0.16) !important;
 }
 
 ::v-deep .custom-dialog .el-dialog__header {
@@ -363,11 +365,11 @@ export default {
   width: 35px;
   height: 35px;
   border-radius: 50%;
-  border: 2px solid #cfcfcf;
+  border: 2px solid #dbcde9;
   background: none;
   font-size: 30px;
   font-weight: lighter;
-  color: #cfcfcf;
+  color: #c8bed6;
   cursor: pointer;
   display: flex;
   align-items: center;
@@ -378,8 +380,9 @@ export default {
 }
 
 .custom-close-btn:hover {
-  color: #409EFF;
-  border-color: #409EFF;
+  color: #fff;
+  border-color: #8b7cf6;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
 }
 
 .custom-form .el-form-item {
@@ -387,15 +390,17 @@ export default {
 }
 
 .custom-form .el-form-item__label {
-  color: #3d4566;
+  color: #4b4453;
   font-weight: normal;
   text-align: right;
   padding-right: 20px;
 }
 
 .custom-input-bg .el-input__inner {
-  background-color: #f6f8fc;
-  height: 32px;
+  background-color: #fffaf9;
+  height: 40px;
+  border-radius: 14px;
+  border-color: #eadff4;
 }
 
 .custom-input-bg .el-input__inner::-webkit-input-placeholder {
@@ -407,23 +412,25 @@ export default {
 }
 
 .save-btn {
-  background: #e6f0fd;
-  color: #237ff4;
-  border: 1px solid #b3d1ff;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
+  color: #fff;
+  border: none;
   width: 150px;
-  height: 40px;
+  height: 46px;
   font-size: 16px;
   transition: all 0.3s ease;
+  border-radius: 999px;
+  box-shadow: 0 16px 30px rgba(139, 124, 246, 0.20);
 }
 
 .save-btn:hover {
-  background: linear-gradient(to right, #237ff4, #9c40d5);
-  color: white;
-  border: none;
+  opacity: 0.96;
+  transform: translateY(-1px);
 }
 
 .el-table {
-  border-radius: 4px;
+  border-radius: 16px;
+  overflow: hidden;
 }
 
 .el-table::before {

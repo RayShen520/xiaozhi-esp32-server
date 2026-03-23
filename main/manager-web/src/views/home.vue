@@ -7,6 +7,8 @@
         <!-- 首页内容 -->
         <div class="add-device">
           <div class="add-device-bg">
+            <div class="hero-orb hero-orb-left"></div>
+            <div class="hero-orb hero-orb-right"></div>
             <div class="hellow-text" style="margin-top: 30px;">
               {{ $t('home.greeting') }}
             </div>
@@ -20,7 +22,7 @@
               <div class="left-add" @click="goToOnboarding">
                 {{ $t('home.addAgent') }}
               </div>
-              <div style="width: 23px;height: 13px;background: #5778ff;margin-left: -10px;" />
+              <div style="width: 23px;height: 13px;background: var(--xr-primary);margin-left: -10px;" />
               <div class="right-add">
                 <i class="el-icon-right" @click="goToOnboarding" style="font-size: 20px;color: #fff;" />
               </div>
@@ -220,7 +222,7 @@ export default {
   height: 100vh;
   display: flex;
   flex-direction: column;
-  background: linear-gradient(145deg, #e6eeff, #eff0ff);
+  background: linear-gradient(145deg, #fff8f6, #f8f1ff);
   background-size: cover;
   /* 确保背景图像覆盖整个元素 */
   background-position: center;
@@ -232,14 +234,13 @@ export default {
 }
 
 .add-device {
-  height: 195px;
-  border-radius: 15px;
+  height: 260px;
+  border-radius: 30px;
   position: relative;
   overflow: hidden;
-  background: linear-gradient(269.62deg,
-      #e0e6fd 0%,
-      #cce7ff 49.69%,
-      #d3d3fe 100%);
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  box-shadow: 0 28px 60px rgba(139, 124, 246, 0.16);
+  background: linear-gradient(135deg, #fffdfd 0%, #fff6f7 26%, #f8f1ff 63%, #fff4ef 100%);
 }
 
 .add-device-bg {
@@ -248,6 +249,8 @@ export default {
   text-align: left;
   background-image: url("@/assets/home/main-top-bg.png");
   overflow: hidden;
+  position: relative;
+  padding: 38px 0 0;
   background-size: cover;
   /* 确保背景图像覆盖整个元素 */
   background-position: center;
@@ -259,51 +262,87 @@ export default {
 
   /* 兼容老版本Opera浏览器 */
   .hellow-text {
-    margin-left: 75px;
-    color: #3d4566;
-    font-size: 33px;
+    position: relative;
+    z-index: 2;
+    margin-left: 72px;
+    color: #4b4453;
+    font-size: 40px;
     font-weight: 700;
+    line-height: 1.12;
+    text-shadow: 0 8px 24px rgba(255, 255, 255, 0.45);
     letter-spacing: 0;
   }
 
   .hi-hint {
+    position: relative;
+    z-index: 2;
     font-weight: 400;
-    font-size: 12px;
+    font-size: 14px;
     text-align: left;
-    color: #818cae;
-    margin-left: 75px;
-    margin-top: 5px;
+    color: #8a8394;
+    margin-left: 72px;
+    margin-top: 10px;
+    letter-spacing: 0.02em;
   }
+}
+
+.hero-orb {
+  position: absolute;
+  border-radius: 999px;
+  filter: blur(8px);
+  pointer-events: none;
+}
+
+.hero-orb-left {
+  left: -30px;
+  top: -20px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(246, 183, 193, 0.35), rgba(246, 183, 193, 0));
+}
+
+.hero-orb-right {
+  right: 80px;
+  top: 24px;
+  width: 240px;
+  height: 240px;
+  background: radial-gradient(circle, rgba(139, 124, 246, 0.20), rgba(139, 124, 246, 0));
 }
 
 .add-device-btn {
   display: flex;
   align-items: center;
-  margin-left: 75px;
-  margin-top: 15px;
+  position: relative;
+  z-index: 2;
+  margin-left: 72px;
+  margin-top: 24px;
   cursor: pointer;
+  width: fit-content;
 
   .left-add {
-    width: 105px;
-    height: 34px;
-    border-radius: 17px;
-    background: #5778ff;
+    min-width: 126px;
+    height: 48px;
+    border-radius: 999px;
+    padding: 0 22px;
+    background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
     color: #fff;
-    font-size: 14px;
-    font-weight: 500;
+    font-size: 15px;
+    font-weight: 600;
     text-align: center;
-    line-height: 34px;
+    line-height: 48px;
+    box-shadow: 0 16px 28px rgba(139, 124, 246, 0.28);
   }
 
   .right-add {
-    width: 34px;
-    height: 34px;
+    width: 48px;
+    height: 48px;
     border-radius: 50%;
-    background: #5778ff;
-    margin-left: -6px;
+    background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
+    margin-left: -10px;
     display: flex;
     justify-content: center;
     align-items: center;
+    box-shadow: 0 16px 28px rgba(139, 124, 246, 0.22);
   }
 }
 
@@ -311,19 +350,24 @@ export default {
   display: flex;
   align-items: center;
   gap: 8px;
-  margin-left: 75px;
-  margin-top: 12px;
+  position: relative;
+  z-index: 2;
+  width: fit-content;
+  margin-left: 72px;
+  margin-top: 18px;
   cursor: pointer;
-  padding: 8px 16px;
-  border-radius: 20px;
-  background: rgba(87, 120, 255, 0.1);
-  border: 1px solid rgba(87, 120, 255, 0.3);
-  transition: all 0.2s;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(234, 223, 244, 0.92);
+  box-shadow: 0 12px 24px rgba(139, 124, 246, 0.10);
+  transition: all 0.25s;
 
   &:hover {
-    background: rgba(87, 120, 255, 0.15);
-    border-color: rgba(87, 120, 255, 0.6);
-    transform: translateX(2px);
+    background: rgba(255, 255, 255, 0.9);
+    border-color: rgba(139, 124, 246, 0.35);
+    transform: translateY(-2px);
   }
 
   .start-icon {
@@ -331,7 +375,7 @@ export default {
   }
 
   .start-text {
-    color: #5778ff;
+    color: #8b7cf6;
     font-size: 13px;
     font-weight: 500;
   }
@@ -339,9 +383,9 @@ export default {
 
 .device-list-container {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
-  gap: 30px;
-  padding: 30px 0;
+  grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+  gap: 22px;
+  padding: 32px 0 18px;
 }
 
 /* 在 DeviceItem.vue 的样式中 */
@@ -356,7 +400,7 @@ export default {
   font-weight: 400;
   margin-top: auto;
   padding-top: 30px;
-  color: #979db1;
+  color: #8a8394;
   text-align: center;
   /* 居中显示 */
 }
@@ -369,19 +413,20 @@ export default {
 }
 
 .skeleton-item {
-  background: #fff;
-  border-radius: 8px;
-  padding: 20px;
-  height: 120px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid rgba(234, 223, 244, 0.88);
+  border-radius: 24px;
+  padding: 22px;
+  height: 164px;
+  box-shadow: 0 16px 36px rgba(139, 124, 246, 0.08);
   position: relative;
   overflow: hidden;
-  margin-bottom: 20px;
 }
 
 .skeleton-image {
   width: 80px;
   height: 80px;
-  background: #f0f2f5;
+  background: #f8f1ff;
   border-radius: 4px;
   float: left;
   position: relative;
@@ -394,7 +439,7 @@ export default {
 
 .skeleton-line {
   height: 16px;
-  background: #f0f2f5;
+  background: #f8f1ff;
   border-radius: 4px;
   margin-bottom: 12px;
   width: 70%;
@@ -404,7 +449,7 @@ export default {
 
 .skeleton-line-short {
   height: 12px;
-  background: #f0f2f5;
+  background: #f8f1ff;
   border-radius: 4px;
   width: 50%;
 }

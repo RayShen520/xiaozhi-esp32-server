@@ -1,10 +1,10 @@
 <template>
   <div class="device-item">
-    <div style="display: flex;justify-content: space-between;">
-      <div style="font-weight: 700;font-size: 18px;text-align: left;color: #3d4566;">
+    <div class="device-head" style="display: flex;justify-content: space-between;">
+      <div style="font-weight: 700;font-size: 18px;text-align: left;color: var(--xr-text-main);">
         {{ device.agentName }}
       </div>
-      <div>
+      <div class="device-actions">
         <img src="@/assets/home/delete.png" alt="" style="width: 18px;height: 18px;margin-right: 10px;"
           @click.stop="handleDelete" />
         <el-tooltip class="item" effect="dark" :content="device.systemPrompt" placement="top"
@@ -19,7 +19,7 @@
     <div class="device-name">
       {{ $t('home.voiceModel') }}：{{ device.ttsModelName }} ({{ device.ttsVoiceName }})
     </div>
-    <div style="display: flex;gap: 10px;align-items: center;">
+    <div class="device-action-row" style="display: flex;gap: 10px;align-items: center;">
       <div class="settings-btn" @click="handleConfigure">
         {{ $t('home.configureRole') }}
       </div>
@@ -107,47 +107,97 @@ export default {
 </script>
 <style scoped>
 .device-item {
-  width: 342px;
-  border-radius: 20px;
-  background: #fafcfe;
-  padding: 22px;
+  width: 100%;
+  min-height: 190px;
+  border-radius: 28px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 249, 251, 0.96) 100%);
+  border: 1px solid rgba(234, 223, 244, 0.92);
+  box-shadow: 0 22px 40px rgba(139, 124, 246, 0.10);
+  padding: 24px;
   box-sizing: border-box;
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.device-item:hover {
+  transform: translateY(-4px);
+  border-color: rgba(139, 124, 246, 0.36);
+  box-shadow: 0 28px 48px rgba(139, 124, 246, 0.16);
+}
+
+.device-head {
+  align-items: flex-start;
+  margin-bottom: 14px;
+}
+
+.device-actions {
+  display: flex;
+  align-items: center;
+  padding: 6px 8px;
+  border-radius: 999px;
+  background: rgba(248, 241, 255, 0.9);
 }
 
 .device-name {
-  margin: 7px 0 10px;
-  font-weight: 400;
-  font-size: 11px;
-  color: #3d4566;
+  margin: 0 0 10px;
+  font-weight: 500;
+  font-size: 13px;
+  color: #6f6780;
+  line-height: 1.5;
   text-align: left;
 }
 
+.device-action-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 16px;
+}
+
 .settings-btn {
-  font-weight: 500;
+  font-weight: 600;
   font-size: 12px;
-  color: #5778ff;
-  background: #e6ebff;
+  color: #8b7cf6;
+  background: rgba(248, 241, 255, 0.95);
+  border: 1px solid rgba(234, 223, 244, 0.95);
   width: auto;
-  padding: 0 12px;
-  height: 21px;
-  line-height: 21px;
+  padding: 0 14px;
+  height: 34px;
+  line-height: 32px;
   cursor: pointer;
-  border-radius: 14px;
+  border-radius: 999px;
+  transition: all 0.22s ease;
+}
+
+.settings-btn:hover {
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
+  border-color: transparent;
+  color: #fff;
+  box-shadow: 0 12px 22px rgba(139, 124, 246, 0.18);
 }
 
 .version-info {
   display: flex;
   justify-content: space-between;
-  margin-top: 15px;
+  margin-top: 18px;
   font-size: 12px;
-  color: #979db1;
-  font-weight: 400;
+  color: #9a90a8;
+  font-weight: 500;
+  padding-top: 14px;
+  border-top: 1px solid rgba(234, 223, 244, 0.72);
 }
 
 .disabled-btn {
-  background: #e6e6e6;
+  background: #efedf3;
+  border-color: #e3deea;
   color: #999;
   cursor: not-allowed;
+}
+
+.disabled-btn:hover {
+  background: #efedf3;
+  color: #999;
+  border-color: #e3deea;
+  box-shadow: none;
 }
 </style>
 

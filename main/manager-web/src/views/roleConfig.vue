@@ -1053,7 +1053,10 @@ export default {
   display: flex;
   position: relative;
   flex-direction: column;
-  background: linear-gradient(to bottom right, #dce8ff, #e4eeff, #e6cbfd);
+  background:
+    radial-gradient(1000px 520px at 0% 0%, rgba(246, 183, 193, 0.18), transparent 55%),
+    radial-gradient(900px 500px at 100% 0%, rgba(139, 124, 246, 0.15), transparent 48%),
+    linear-gradient(180deg, #fff8f6 0%, #f8f1ff 52%, #fff5f2 100%);
   background-size: cover;
   -webkit-background-size: cover;
   -o-background-size: cover;
@@ -1064,7 +1067,7 @@ export default {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 1.5vh 24px;
+  padding: 18px 28px 8px;
 }
 
 .page-title {
@@ -1074,12 +1077,13 @@ export default {
 }
 
 .main-wrapper {
-  margin: 1vh 22px;
-  border-radius: 15px;
+  margin: 8px 22px 18px;
+  border-radius: 28px;
   height: calc(100vh - 24vh);
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 22px 46px rgba(139, 124, 246, 0.12);
   position: relative;
-  background: rgba(237, 242, 255, 0.5);
+  background: rgba(255, 250, 249, 0.78);
+  border: 1px solid rgba(234, 223, 244, 0.88);
   display: flex;
   flex-direction: column;
 }
@@ -1089,9 +1093,9 @@ export default {
   display: flex;
   overflow: hidden;
   height: 100%;
-  border-radius: 15px;
+  border-radius: 28px;
   background: transparent;
-  border: 1px solid #fff;
+  border: 1px solid rgba(255, 255, 255, 0.82);
 }
 
 .content-area {
@@ -1105,7 +1109,7 @@ export default {
 }
 
 .config-card {
-  background: white;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.98) 0%, rgba(255, 249, 251, 0.96) 100%);
   border: none;
   box-shadow: none;
   display: flex;
@@ -1114,25 +1118,30 @@ export default {
   overflow-y: auto;
 }
 
+::v-deep .config-card > .el-card__body {
+  padding: 28px 28px 24px;
+}
+
 .config-header {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 13px;
-  padding: 0 0 5px 0;
+  gap: 16px;
+  padding: 4px 0 14px 0;
   font-weight: 700;
-  font-size: 19px;
+  font-size: 20px;
   color: #3d4566;
 }
 
 .header-icon {
-  width: 37px;
-  height: 37px;
-  background: #5778ff;
+  width: 46px;
+  height: 46px;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
   border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 14px 24px rgba(139, 124, 246, 0.18);
 }
 
 .header-icon img {
@@ -1142,23 +1151,23 @@ export default {
 
 .divider {
   height: 1px;
-  background: #e8f0ff;
+  background: linear-gradient(90deg, rgba(234, 223, 244, 0), rgba(234, 223, 244, 1), rgba(234, 223, 244, 0));
 }
 
 .form-content {
-  padding: 2vh 0;
+  padding: 24px 0 8px;
 }
 
 .form-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 20px;
+  gap: 28px;
 }
 
 .form-column {
   display: flex;
   flex-direction: column;
-  gap: 6px;
+  gap: 10px;
 }
 
 .form-input {
@@ -1200,23 +1209,27 @@ export default {
 }
 
 .template-item {
-  height: 4vh;
+  height: 40px;
   min-width: 60px;
-  padding: 0 12px;
-  border-radius: 8px;
-  background: #e6ebff;
-  line-height: 4vh;
-  font-weight: 400;
-  font-size: 11px;
+  padding: 0 16px;
+  border-radius: 999px;
+  background: rgba(248, 241, 255, 0.95);
+  line-height: 40px;
+  font-weight: 600;
+  font-size: 12px;
   text-align: center;
-  color: #5778ff;
+  color: #8b7cf6;
   cursor: pointer;
-  transition: background-color 0.3s ease;
+  transition: all 0.25s ease;
   white-space: nowrap;
+  border: 1px solid rgba(234, 223, 244, 0.96);
 }
 
 .template-item:hover {
-  background-color: #d0d8ff;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
+  color: #fff;
+  border-color: transparent;
+  box-shadow: 0 14px 26px rgba(139, 124, 246, 0.16);
 }
 
 .model-select-wrapper {
@@ -1228,7 +1241,7 @@ export default {
 .model-row {
   display: flex;
   gap: 20px;
-  margin-bottom: 6px;
+  margin-bottom: 12px;
 }
 
 .model-row .model-item {
@@ -1248,22 +1261,23 @@ export default {
   display: flex;
   align-items: center;
   margin-left: auto;
-  padding-left: 10px;
+  padding-left: 14px;
 }
 
 .icon-dot {
-  width: 25px;
-  height: 25px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  color: #5778ff;
+  color: #8b7cf6;
   font-weight: bold;
   font-size: 12px;
   margin-right: 8px;
   position: relative;
-  background-color: #e6ebff;
+  background-color: rgba(248, 241, 255, 0.95);
+  border: 1px solid rgba(234, 223, 244, 0.95);
 }
 
 ::v-deep .el-form-item__label {
@@ -1310,17 +1324,19 @@ export default {
 }
 
 .edit-function-btn {
-  background: #e6ebff;
-  color: #5778ff;
-  border: 1px solid #adbdff;
-  border-radius: 18px;
-  padding: 10px 20px;
+  background: rgba(248, 241, 255, 0.95);
+  color: #8b7cf6;
+  border: 1px solid rgba(234, 223, 244, 0.96);
+  border-radius: 999px;
+  padding: 10px 18px;
   transition: all 0.3s;
 }
 
 .edit-function-btn.active-btn {
-  background: #5778ff;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
   color: white;
+  border-color: transparent;
+  box-shadow: 0 14px 26px rgba(139, 124, 246, 0.18);
 }
 
 .chat-history-options {
@@ -1361,9 +1377,13 @@ export default {
   display: flex;
   align-items: center;
   gap: 4px;
-  color: #979db1;
+  color: #8a8394;
   font-size: 12px;
   margin-right: 8px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid rgba(234, 223, 244, 0.8);
 }
 
 .header-actions .hint-text img {
