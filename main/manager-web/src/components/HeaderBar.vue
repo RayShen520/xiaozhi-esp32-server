@@ -1,5 +1,5 @@
 <template>
-  <el-header class="header">
+  <el-header class="header" :class="{ 'mobile-header': isMobileScreen }">
     <div class="header-container">
       <!-- 左侧元素 -->
       <div class="header-left" @click="goHome">
@@ -140,7 +140,7 @@
 
       <!-- 右侧元素 -->
       <div class="header-right">
-        <div class="search-container" v-if="$route.path === '/home' && !(isSuperAdmin && isSmallScreen)">
+        <div class="search-container" v-if="$route.path === '/home' && !isMobileScreen && !(isSuperAdmin && isSmallScreen)">
           <div class="search-wrapper">
             <el-input v-model="search" :placeholder="$t('header.searchPlaceholder')" class="custom-search-input"
               @keyup.enter.native="handleSearch" @focus="showSearchHistory" @blur="hideSearchHistory" clearable
@@ -212,6 +212,7 @@ export default {
       userMenuVisible: false, // 添加用户菜单可见状态
       menuVisibleTimer: null, // 菜单显示定时器，防止够快触发
       isSmallScreen: false,
+      isMobileScreen: false,
       // 搜索历史相关
       searchHistory: [],
       showHistory: false,
@@ -395,6 +396,7 @@ export default {
     },
     checkScreenSize() {
       this.isSmallScreen = window.innerWidth <= 1386;
+      this.isMobileScreen = window.innerWidth <= 992;
     },
     // 处理搜索
     handleSearch() {
@@ -873,6 +875,79 @@ export default {
   .equipment-management {
     width: 79px;
     font-size: 9px;
+  }
+}
+
+@media (max-width: 992px) {
+  .header {
+    min-width: 0;
+    height: auto !important;
+    padding: 8px 0;
+  }
+
+  .header-container {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 0 8px;
+  }
+
+  .header-left {
+    min-width: 0;
+    flex: 1;
+  }
+
+  .brand-img {
+    height: 18px;
+    max-width: 120px;
+    object-fit: contain;
+  }
+
+  .header-right {
+    min-width: 0;
+    flex: 0 0 auto;
+    gap: 4px;
+  }
+
+  .el-user-dropdown {
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+
+  .header-center {
+    order: 3;
+    position: static;
+    transform: none;
+    left: auto;
+    width: 100%;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 4px;
+    gap: 8px;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+  }
+
+  .equipment-management {
+    height: 28px;
+    padding: 0 10px;
+    gap: 4px;
+    border-radius: 14px;
+  }
+
+  .equipment-management img {
+    width: 13px;
+    height: 12px;
+  }
+
+  .nav-text {
+    max-width: none;
+    white-space: nowrap;
+    font-size: 12px;
+    line-height: 1;
   }
 }
 
