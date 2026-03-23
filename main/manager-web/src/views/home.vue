@@ -9,27 +9,27 @@
           <div class="add-device-bg">
             <div class="hero-orb hero-orb-left"></div>
             <div class="hero-orb hero-orb-right"></div>
-            <div class="hellow-text" style="margin-top: 30px;">
-              {{ $t('home.greeting') }}
-            </div>
-            <div class="hellow-text">
-              {{ $t('home.wish') }}
-            </div>
-            <div class="hi-hint">
-              let's have a wonderful day!
-            </div>
-            <div class="add-device-btn">
-              <div class="left-add" @click="goToOnboarding">
-                {{ $t('home.addAgent') }}
+            <div class="hero-content">
+              <div class="hero-copy">
+                <div class="cta-kicker">
+                  {{ $t('home.ctaTag') }}
+                </div>
+                <div class="hellow-text">
+                  {{ $t('home.greeting') }}
+                </div>
+                <div class="wish-text">
+                  {{ $t('home.wish') }}
+                </div>
+                <div class="hi-hint">
+                  {{ $t('home.ctaGuide') }}
+                </div>
               </div>
-              <div style="width: 23px;height: 13px;background: var(--xr-primary);margin-left: -10px;" />
-              <div class="right-add">
-                <i class="el-icon-right" @click="goToOnboarding" style="font-size: 20px;color: #fff;" />
+
+              <div class="hero-actions">
+                <div class="add-device-btn" @click="goToOnboarding">
+                  {{ $t('home.addAgent') }}
+                </div>
               </div>
-            </div>
-            <div class="quick-start-btn">
-              <div class="start-icon">⚡</div>
-              <div class="start-text" @click="goToOnboarding">快速开始</div>
             </div>
           </div>
         </div>
@@ -234,7 +234,7 @@ export default {
 }
 
 .add-device {
-  height: 260px;
+  height: 236px;
   border-radius: 30px;
   position: relative;
   overflow: hidden;
@@ -247,43 +247,100 @@ export default {
   width: 100%;
   height: 100%;
   text-align: left;
-  background-image: url("@/assets/home/main-top-bg.png");
+  background:
+    radial-gradient(260px 220px at 86% 22%, rgba(246, 183, 193, 0.24), rgba(246, 183, 193, 0) 72%),
+    radial-gradient(220px 200px at 90% 74%, rgba(139, 124, 246, 0.20), rgba(139, 124, 246, 0) 74%),
+    linear-gradient(115deg, #f7fbff 0%, #eef4ff 45%, #f8f1ff 100%);
   overflow: hidden;
   position: relative;
-  padding: 38px 0 0;
-  background-size: cover;
-  /* 确保背景图像覆盖整个元素 */
-  background-position: center;
-  /* 从顶部中心对齐 */
-  -webkit-background-size: cover;
-  /* 兼容老版本WebKit浏览器 */
-  -o-background-size: cover;
+  padding: 0;
   box-sizing: border-box;
 
-  /* 兼容老版本Opera浏览器 */
-  .hellow-text {
-    position: relative;
-    z-index: 2;
-    margin-left: 72px;
-    color: #4b4453;
-    font-size: 40px;
-    font-weight: 700;
-    line-height: 1.12;
-    text-shadow: 0 8px 24px rgba(255, 255, 255, 0.45);
-    letter-spacing: 0;
+  &::before {
+    content: '';
+    position: absolute;
+    top: -24px;
+    right: 8%;
+    width: 560px;
+    height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(255, 255, 255, 0.26);
+    opacity: 0.5;
+    pointer-events: none;
+    z-index: 0;
   }
 
-  .hi-hint {
-    position: relative;
-    z-index: 2;
-    font-weight: 400;
-    font-size: 14px;
-    text-align: left;
-    color: #8a8394;
-    margin-left: 72px;
-    margin-top: 10px;
-    letter-spacing: 0.02em;
+  &::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 38%;
+    height: 100%;
+    background: linear-gradient(90deg, rgba(255, 251, 252, 0.04) 0%, rgba(255, 251, 252, 0.16) 100%);
+    pointer-events: none;
+    z-index: 1;
   }
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  width: 78%;
+  height: 100%;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 28px;
+}
+
+.hero-copy {
+  flex: 1;
+  min-width: 0;
+  max-width: 660px;
+}
+
+.hero-actions {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  margin-left: auto;
+  transform: translateX(20px);
+}
+
+.hellow-text {
+  color: #4b4453;
+  margin-top: 8px;
+  font-size: 44px;
+  font-weight: 700;
+  line-height: 1.15;
+  text-shadow: 0 6px 18px rgba(255, 255, 255, 0.30);
+  letter-spacing: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.wish-text {
+  margin-top: 6px;
+  color: #5a5367;
+  font-size: 18px;
+  font-weight: 600;
+  line-height: 1.3;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.hi-hint {
+  font-weight: 500;
+  font-size: 13px;
+  text-align: left;
+  color: #8f879f;
+  margin-top: 6px;
+  letter-spacing: 0.02em;
 }
 
 .hero-orb {
@@ -294,90 +351,131 @@ export default {
 }
 
 .hero-orb-left {
-  left: -30px;
-  top: -20px;
-  width: 180px;
-  height: 180px;
-  background: radial-gradient(circle, rgba(246, 183, 193, 0.35), rgba(246, 183, 193, 0));
+  left: -18px;
+  top: -14px;
+  width: 140px;
+  height: 140px;
+  background: radial-gradient(circle, rgba(246, 183, 193, 0.22), rgba(246, 183, 193, 0));
 }
 
 .hero-orb-right {
-  right: 80px;
-  top: 24px;
-  width: 240px;
-  height: 240px;
-  background: radial-gradient(circle, rgba(139, 124, 246, 0.20), rgba(139, 124, 246, 0));
+  right: 78px;
+  top: 20px;
+  width: 170px;
+  height: 170px;
+  background: radial-gradient(circle, rgba(139, 124, 246, 0.10), rgba(139, 124, 246, 0));
 }
 
 .add-device-btn {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  position: relative;
-  z-index: 2;
-  margin-left: 72px;
-  margin-top: 24px;
+  justify-content: center;
+  margin-top: 30px;
   cursor: pointer;
-  width: fit-content;
+  min-width: 210px;
+  height: 56px;
+  border-radius: 999px;
+  padding: 0 34px;
+  background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
+  color: #fff;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  transition: transform 0.2s ease;
+  box-shadow: 0 16px 28px rgba(139, 124, 246, 0.28);
+  transition: box-shadow 0.2s ease, transform 0.2s ease;
 
-  .left-add {
-    min-width: 126px;
-    height: 48px;
-    border-radius: 999px;
-    padding: 0 22px;
-    background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
-    color: #fff;
-    font-size: 15px;
-    font-weight: 600;
-    text-align: center;
-    line-height: 48px;
-    box-shadow: 0 16px 28px rgba(139, 124, 246, 0.28);
-  }
-
-  .right-add {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
-    background: linear-gradient(135deg, #8b7cf6, #f6b7c1);
-    margin-left: -10px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    box-shadow: 0 16px 28px rgba(139, 124, 246, 0.22);
+  &:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 18px 30px rgba(139, 124, 246, 0.32);
   }
 }
 
-.quick-start-btn {
-  display: flex;
+.cta-kicker {
+  display: inline-flex;
   align-items: center;
-  gap: 8px;
-  position: relative;
-  z-index: 2;
-  width: fit-content;
-  margin-left: 72px;
-  margin-top: 18px;
-  cursor: pointer;
-  padding: 10px 18px;
+  margin-top: 0;
+  padding: 4px 10px;
   border-radius: 999px;
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(10px);
-  border: 1px solid rgba(234, 223, 244, 0.92);
-  box-shadow: 0 12px 24px rgba(139, 124, 246, 0.10);
-  transition: all 0.25s;
+  background: rgba(139, 124, 246, 0.08);
+  border: 1px solid rgba(139, 124, 246, 0.16);
+  color: #8f86a5;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
 
-  &:hover {
-    background: rgba(255, 255, 255, 0.9);
-    border-color: rgba(139, 124, 246, 0.35);
-    transform: translateY(-2px);
+@media (max-width: 992px) {
+  .add-device {
+    height: auto;
+    min-height: 220px;
+    border-radius: 24px;
   }
 
-  .start-icon {
+  .add-device-bg {
+    padding: 20px 16px 22px;
+
+    &::before,
+    &::after {
+      display: none;
+    }
+  }
+
+  .hero-orb {
+    display: none;
+  }
+
+  .hero-content {
+    width: 100%;
+    min-width: 0;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .hero-copy {
+    width: 100%;
+    max-width: 100%;
+    text-align: center;
+  }
+
+  .cta-kicker {
+    display: none;
+  }
+
+  .hellow-text {
+    font-size: 28px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  .wish-text {
+    margin-top: 8px;
     font-size: 16px;
+    line-height: 1.35;
+    white-space: normal;
   }
 
-  .start-text {
-    color: #8b7cf6;
+  .hi-hint {
+    margin-top: 8px;
     font-size: 13px;
+    text-align: center;
+  }
+
+  .hero-actions {
+    transform: none;
+    width: 100%;
+    justify-content: center;
+  }
+
+  .add-device-btn {
+    margin-top: 4px;
+    min-width: 200px;
+    height: 52px;
+    font-size: 18px;
     font-weight: 500;
+    padding: 0 28px;
   }
 }
 

@@ -26,6 +26,8 @@ export default {
   'header.changePassword': 'Đổi mật khẩu',
   'header.logout': 'Đăng xuất',
   'header.searchPlaceholder': 'Tìm tên hoặc MAC',
+  'header.brandName': 'Bạn đồng hành XiaoMiao',
+  'header.brandSub': 'Trung tâm AI đồng hành',
 
   // McpToolCallDialog component text
   'mcpToolCall.title': 'Gọi công cụ',
@@ -665,9 +667,12 @@ export default {
   'language.vi': 'Tiếng Việt',
 
   // Home page text
-  'home.addAgent': 'Thêm tác nhân',
-  'home.greeting': 'Xin chào XiaoZhi',
-  'home.wish': 'Chúc bạn một ngày tuyệt vời!',
+  'home.addAgent': 'Bắt đầu đồng hành',
+  'home.greeting': 'Hôm nay cùng XiaoMiao trưởng thành',
+  'home.wish': 'Thiết bị đã sẵn sàng. Hãy bắt đầu một khoảnh khắc ấm áp.',
+  'home.hint': 'Hoàn tất cấu hình trong 2 phút và bắt đầu ngay',
+  'home.ctaTag': 'Khởi động nhanh',
+  'home.ctaGuide': 'Lần đầu sử dụng? Hãy bắt đầu từ đây (khoảng 2 phút)',
   'home.languageModel': 'LLM',
   'home.voiceModel': 'TTS',
   'home.configureRole': 'Vai trò',

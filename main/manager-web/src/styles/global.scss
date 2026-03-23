@@ -3,6 +3,9 @@
   --xr-primary: #8b7cf6;
   --xr-primary-hover: #7a6ae8;
   --xr-primary-active: #6959d6;
+  --xr-radius-lg: 20px;
+  --xr-radius-xl: 24px;
+  --xr-control-height: 40px;
   --xr-soft-purple: #f8f1ff;
   --xr-soft-pink: #ffeef3;
   --xr-soft-warm: #fff8f6;
@@ -225,9 +228,118 @@ svg .spinner-path {
   color: var(--xr-text-main) !important;
 }
 
+.transparent-table .el-table__header th,
+.el-table .el-table__header th {
+  height: 44px !important;
+  padding: 10px 0 !important;
+  font-size: 13px !important;
+  font-weight: 700 !important;
+  border-bottom: 1px solid #f0e6f7 !important;
+  background: linear-gradient(180deg, #fffafd 0%, #fff6fb 100%) !important;
+}
+
+.transparent-table .el-table__row td,
+.el-table .el-table__row td {
+  height: 46px !important;
+  padding: 10px 0 !important;
+  border-bottom: 1px solid rgba(139, 124, 246, 0.10) !important;
+  color: var(--xr-text-main) !important;
+}
+
+.transparent-table .cell,
+.el-table .cell {
+  font-size: 13px;
+  line-height: 1.45;
+}
+
 .transparent-table .el-table__row:hover > td,
 .el-table .el-table__row:hover > td {
   background: #fff7fb !important;
+}
+
+.operation-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 16px 24px;
+}
+
+.page-title {
+  font-size: 24px !important;
+  font-weight: 700 !important;
+  line-height: 1.2;
+  letter-spacing: 0.2px;
+}
+
+.right-operations {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.search-input .el-input__inner,
+.custom-search-input .el-input__inner,
+.right-operations .el-select .el-input__inner,
+.right-operations .el-date-editor .el-input__inner {
+  height: var(--xr-control-height) !important;
+  line-height: var(--xr-control-height) !important;
+  border-radius: 999px !important;
+}
+
+.btn-search,
+.right-operations .el-button,
+.operation-bar .el-button {
+  min-height: var(--xr-control-height);
+  border-radius: 999px !important;
+  font-weight: 600;
+}
+
+.table_bottom {
+  border-top: 1px solid rgba(139, 124, 246, 0.10);
+  margin-top: 8px;
+  padding-top: 12px;
+}
+
+.el-dialog__wrapper .custom-dialog {
+  border-radius: var(--xr-radius-xl) !important;
+  overflow: hidden;
+  border: 1px solid #eadff4;
+  background: linear-gradient(180deg, #fffdfd 0%, #fff8fb 100%) !important;
+  box-shadow: 0 20px 48px rgba(139, 124, 246, 0.20) !important;
+}
+
+.el-dialog__wrapper .custom-dialog .el-dialog__body {
+  padding: 14px 18px 20px !important;
+}
+
+.el-dialog__wrapper .custom-dialog .el-form-item {
+  margin-bottom: 16px;
+}
+
+.el-dialog__wrapper .custom-dialog .el-input__inner,
+.el-dialog__wrapper .custom-dialog .el-textarea__inner,
+.el-dialog__wrapper .custom-dialog .el-select .el-input__inner {
+  border-radius: 12px !important;
+  min-height: 40px;
+}
+
+.el-dialog__wrapper .custom-dialog .save-btn,
+.el-dialog__wrapper .custom-dialog .dialog-footer .el-button--primary,
+.el-dialog__wrapper .custom-dialog .dialog-btn:not(.cancel-btn) {
+  border-radius: 999px !important;
+  min-width: 116px;
+  min-height: 40px;
+  font-weight: 600;
+}
+
+.el-dialog__wrapper .custom-dialog .dialog-footer .el-button:not(.el-button--primary),
+.el-dialog__wrapper .custom-dialog .dialog-btn.cancel-btn {
+  border-radius: 999px !important;
+  min-height: 40px;
+  font-weight: 600;
 }
 
 .transparent-table .el-button--text,

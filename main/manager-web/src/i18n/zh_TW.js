@@ -26,6 +26,8 @@ export default {
   'header.changePassword': '修改密碼',
   'header.logout': '退出登錄',
   'header.searchPlaceholder': '輸入名稱或mac搜索',
+  'header.brandName': '小喵夥伴',
+  'header.brandSub': 'AI陪伴中樞',
 
   // McpToolCallDialog组件文本
   'mcpToolCall.title': '工具調用',
@@ -665,9 +667,12 @@ export default {
   'language.vi': 'Tiếng Việt',
 
   // 首頁文本
-  'home.addAgent': '添加智能體',
-  'home.greeting': '你好小智',
-  'home.wish': '讓我們度過美好的一天！',
+  'home.addAgent': '開始陪伴',
+  'home.greeting': '今天也和小喵一起成長',
+  'home.wish': '設備已就緒，開始一次溫暖陪伴吧',
+  'home.hint': '2分鐘完成配置，馬上開啟陪伴時刻',
+  'home.ctaTag': '快速上手',
+  'home.ctaGuide': '首次使用建議從這裡開始（約2分鐘）',
   'home.languageModel': '語言模型',
   'home.voiceModel': '音色模型',
   'home.configureRole': '配置角色',

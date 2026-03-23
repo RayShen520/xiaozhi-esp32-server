@@ -3,8 +3,15 @@
     <div class="header-container">
       <!-- 左侧元素 -->
       <div class="header-left" @click="goHome">
-        <img loading="lazy" alt="" src="@/assets/xiaozhi-logo.png" class="logo-img" />
-        <img loading="lazy" alt="" :src="xiaozhiAiIcon" class="brand-img" />
+        <div class="logo-avatar" aria-hidden="true">
+          <span class="cat-face">🐱</span>
+          <span class="sparkle sparkle-one">✦</span>
+          <span class="sparkle sparkle-two">✧</span>
+        </div>
+        <div class="brand-block">
+          <div class="brand-name">{{ $t('header.brandName') }}</div>
+          <div class="brand-sub">{{ $t('header.brandSub') }}</div>
+        </div>
       </div>
 
       <!-- 中间导航菜单 -->
@@ -257,24 +264,6 @@ export default {
           return this.$t("language.vi");
         default:
           return this.$t("language.zhCN");
-      }
-    },
-    // 根据当前语言获取对应的xiaozhi-ai图标
-    xiaozhiAiIcon() {
-      const currentLang = this.currentLanguage;
-      switch (currentLang) {
-        case "zh_CN":
-          return require("@/assets/xiaozhi-ai.png");
-        case "zh_TW":
-          return require("@/assets/xiaozhi-ai_zh_TW.png");
-        case "en":
-          return require("@/assets/xiaozhi-ai_en.png");
-        case "de":
-          return require("@/assets/xiaozhi-ai_de.png");
-        case "vi":
-          return require("@/assets/xiaozhi-ai_vi.png");
-        default:
-          return require("@/assets/xiaozhi-ai.png");
       }
     },
     // 用户菜单选项
@@ -681,14 +670,64 @@ export default {
   cursor: pointer;
 }
 
-.logo-img {
-  width: 48px;
-  height: 48px;
-  filter: drop-shadow(0 8px 16px rgba(139, 124, 246, 0.18));
+.logo-avatar {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background: radial-gradient(circle at 30% 30%, #fffdfd 0%, #f8f1ff 45%, #f6dff1 100%);
+  border: 1px solid rgba(234, 223, 244, 0.95);
+  box-shadow: 0 10px 20px rgba(139, 124, 246, 0.18);
 }
 
-.brand-img {
-  height: 24px;
+.cat-face {
+  font-size: 26px;
+  line-height: 1;
+  transform: translateY(1px);
+}
+
+.sparkle {
+  position: absolute;
+  color: #8b7cf6;
+  opacity: 0.9;
+  text-shadow: 0 4px 10px rgba(139, 124, 246, 0.35);
+}
+
+.sparkle-one {
+  top: -3px;
+  right: -3px;
+  font-size: 12px;
+}
+
+.sparkle-two {
+  left: -4px;
+  bottom: 4px;
+  font-size: 10px;
+  color: #f6b7c1;
+}
+
+.brand-block {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  line-height: 1.05;
+}
+
+.brand-name {
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  color: #564f63;
+}
+
+.brand-sub {
+  margin-top: 2px;
+  font-size: 10px;
+  font-weight: 500;
+  color: rgba(122, 113, 140, 0.82);
 }
 
 .header-center {
@@ -911,10 +950,13 @@ export default {
     flex: 1;
   }
 
-  .brand-img {
-    height: 20px;
-    max-width: 120px;
-    object-fit: contain;
+  .brand-name {
+    font-size: 18px;
+  }
+
+  .brand-sub {
+    font-size: 10px;
+    opacity: 0.88;
   }
 
   .header-right {

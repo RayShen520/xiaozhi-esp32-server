@@ -26,6 +26,8 @@ export default {
   'header.changePassword': 'Passwort ändern',
   'header.logout': 'Abmelden',
   'header.searchPlaceholder': 'Namen oder MAC suchen',
+  'header.brandName': 'XiaoMiao Buddy',
+  'header.brandSub': 'KI-Begleitungszentrale',
 
   // McpToolCallDialog component text
   'mcpToolCall.title': 'Werkzeugaufruf',
@@ -665,9 +667,12 @@ export default {
   'language.vi': 'Tiếng Việt',
 
   // Home page text
-  'home.addAgent': 'Agent hinzufügen',
-  'home.greeting': 'Hallo XiaoZhi',
-  'home.wish': 'Lassen Sie uns einen wunderbaren Tag haben!',
+  'home.addAgent': 'Begleitung starten',
+  'home.greeting': 'Heute mit XiaoMiao gemeinsam wachsen',
+  'home.wish': 'Geräte sind bereit. Starten Sie eine warme Begleitung.',
+  'home.hint': 'In 2 Minuten eingerichtet und sofort loslegen',
+  'home.ctaTag': 'Schnellstart',
+  'home.ctaGuide': 'Erste Nutzung? Starten Sie hier (ca. 2 Minuten)',
   'home.languageModel': 'LLM',
   'home.voiceModel': 'TTS',
   'home.configureRole': 'Rolle konf.',

@@ -26,6 +26,8 @@ export default {
   'header.changePassword': 'Change Password',
   'header.logout': 'Logout',
   'header.searchPlaceholder': 'Search name or mac',
+  'header.brandName': 'XiaoMiao Buddy',
+  'header.brandSub': 'AI Companion Hub',
 
   // McpToolCallDialog component text
   'mcpToolCall.title': 'Tool Call',
@@ -665,9 +667,12 @@ export default {
   'language.vi': 'Tiếng Việt',
 
   // Home page text
-  'home.addAgent': 'Add Agent',
-  'home.greeting': 'Hi XiaoZhi',
-  'home.wish': "Let's have a wonderful day!",
+  'home.addAgent': 'Start Companion',
+  'home.greeting': 'Grow with XiaoMiao today',
+  'home.wish': 'Your devices are ready. Start a warm companion moment.',
+  'home.hint': 'Finish setup in 2 minutes and begin right away',
+  'home.ctaTag': 'Quick Start',
+  'home.ctaGuide': 'First time here? Start from this guide (about 2 minutes)',
   'home.languageModel': 'LLM',
   'home.voiceModel': 'TTS',
   'home.configureRole': 'Config Role',
