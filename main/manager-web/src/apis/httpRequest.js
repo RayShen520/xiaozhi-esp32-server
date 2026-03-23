@@ -129,7 +129,13 @@ function httpHandlerError(info, failCallback, networkFailCallback) {
         } else {
             // 直接使用后端返回的国际化消息
             let errorMessage = info.data.msg;
-            
+            // 调试：打印接口返回内容，便于定位权限问题
+            console.log('[API权限错误调试]', info);
+            // 针对ttsPlatforms接口403静默处理
+            if (info?.config?.url && info.config.url.includes('/voiceResource/ttsPlatforms') && info.data.code === 403) {
+                console.log('[httpRequest] ttsPlatforms 403静默处理');
+                return true;
+            }
             if (failCallback) {
                 failCallback(info)
             } else {

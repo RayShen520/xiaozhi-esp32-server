@@ -905,6 +905,12 @@ export default {
             this.selectedTtsModelId = preferred.id
             this.loadVoiceList()
           }
+        } else if (res.data.code === 403) {
+          // 权限不足时静默处理，不弹窗，友好降级
+          console.log('[Onboarding] 403静默处理已生效');
+          this.ttsPlatformList = [];
+          this.selectedTtsModelId = '';
+          this.$message && this.$message.info ? this.$message.info('暂无可用语音平台，部分功能受限') : void 0;
         }
       })
     },
@@ -1637,59 +1643,103 @@ export default {
 
 
 // 模式选择器
-.mode-selector {
-  animation: fadeIn 0.3s ease;
-  width: 100%;
-  max-width: 640px;
-
-  .mode-grid {
+  .mode-selector {
+    animation: fadeIn 0.3s ease;
     width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 18px;
-    margin-top: 28px;
+    max-width: 700px;
+    margin: 0 auto;
+
+    .mode-grid {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 28px;
+      margin-top: 32px;
+      position: relative;
+    }
+
+    .mode-card {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 38px 22px 32px 22px;
+      border: 2.5px solid #eadff4;
+      border-radius: 28px;
+      background: linear-gradient(135deg, #fff 80%, #f8f1ff 100%);
+      box-shadow: 0 10px 32px rgba(139, 124, 246, 0.10);
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(.4,1.2,.4,1);
+      user-select: none;
+      position: relative;
+      overflow: visible;
+
+      &:hover {
+        border-image: linear-gradient(90deg, #8b7cf6 0%, #f6b7c1 100%) 1;
+        box-shadow: 0 18px 36px rgba(139, 124, 246, 0.18);
+        transform: translateY(-4px) scale(1.025);
+        z-index: 2;
+      }
+
+      &:active {
+        transform: translateY(0) scale(1.01);
+      }
+
+      .mode-icon {
+        font-size: 54px;
+        margin-bottom: 18px;
+        background: linear-gradient(135deg, #8b7cf6 30%, #f6b7c1 100%);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: modeIconFloat 2.2s infinite ease-in-out;
+      }
+
+      .mode-title {
+        font-size: 18px;
+        font-weight: 800;
+        margin-bottom: 8px;
+        color: #7a6ae8;
+        letter-spacing: 0.02em;
+        text-shadow: 0 2px 8px rgba(139, 124, 246, 0.08);
+      }
+
+      .mode-subtitle {
+        font-size: 14px;
+        color: #8a95ad;
+        margin-bottom: 0;
+        letter-spacing: 0.01em;
+      }
+
+      /* 角落装饰星星 */
+      &::after {
+        content: '✦';
+        position: absolute;
+        right: 18px;
+        top: 18px;
+        font-size: 18px;
+        color: #f6b7c1;
+        opacity: 0.22;
+        pointer-events: none;
+        filter: blur(0.5px);
+      }
+      &::before {
+        content: '✧';
+        position: absolute;
+        left: 16px;
+        bottom: 16px;
+        font-size: 16px;
+        color: #8b7cf6;
+        opacity: 0.18;
+        pointer-events: none;
+        filter: blur(0.5px);
+      }
+    }
   }
 
-  .mode-card {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    padding: 30px 18px;
-    border: 2px solid #eadff4;
-    border-radius: 22px;
-    background: #fff;
-    cursor: pointer;
-    transition: all 0.2s;
-    user-select: none;
-
-    &:hover {
-      border-color: #8b7cf6;
-      box-shadow: 0 16px 30px rgba(139, 124, 246, 0.16);
-      transform: translateY(-2px);
-    }
-
-    &:active {
-      transform: translateY(0);
-    }
-
-    .mode-icon {
-      font-size: 46px;
-      margin-bottom: 14px;
-    }
-
-    .mode-title {
-      font-size: 16px;
-      font-weight: 700;
-      margin-bottom: 6px;
-      color: #2c3a58;
-    }
-
-    .mode-subtitle {
-      font-size: 12px;
-      color: #8a95ad;
-    }
-  }
+@keyframes modeIconFloat {
+  0% { transform: translateY(0); }
+  50% { transform: translateY(-7px) scale(1.08); }
+  100% { transform: translateY(0); }
 }
 
 .mode-detail-panel {
