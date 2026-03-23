@@ -39,6 +39,7 @@
   top: 50%;
   transform: translateY(-50%);
   right: 18%;
+  z-index: 2;
   background-color: #fff;
   border-radius: 20px;
   padding: 35px 0;
@@ -130,4 +131,70 @@
   left: 25%;
   transform: translate(-50%, -50%);
   z-index: 1;
+  pointer-events: none;
+}
+
+@media (max-width: 992px) {
+  .welcome {
+    min-width: 0;
+    min-height: 100vh;
+    height: auto;
+    display: block;
+    padding: 12px;
+    box-sizing: border-box;
+  }
+
+  .login-person {
+    display: none;
+  }
+
+  .login-box {
+    position: relative;
+    top: auto;
+    right: auto;
+    transform: none;
+    width: 100%;
+    max-width: 100%;
+    margin: 16px auto 0;
+    padding: 24px 0;
+    border-radius: 16px;
+  }
+
+  .login-text {
+    font-size: 22px;
+  }
+
+  .login-welcome {
+    font-size: 11px;
+    margin-bottom: 4px;
+  }
+
+  .input-box {
+    gap: 12px;
+  }
+
+  ::v-deep .el-input__inner {
+    height: 40px;
+  }
+
+  .login-btn {
+    height: 42px;
+    line-height: 42px;
+    border-radius: 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .welcome {
+    padding: 8px;
+  }
+
+  .login-box {
+    margin-top: 8px;
+    padding: 18px 0;
+  }
+
+  .login-text {
+    font-size: 20px;
+  }
 }
