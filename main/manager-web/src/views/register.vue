@@ -1,20 +1,23 @@
 <template>
   <div class="welcome" @keyup.enter="register">
-    <el-container style="height: 100%;">
-      <!-- 保持相同的头部 -->
-      <el-header>
-        <div style="display: flex;align-items: center;margin-top: 15px;margin-left: 10px;gap: 10px;">
-          <img loading="lazy" alt="" src="@/assets/xiaozhi-logo.png" style="width: 45px;height: 45px;" />
-          <img loading="lazy" alt="" :src="xiaozhiAiIcon" style="height: 18px;" />
+    <el-container class="auth-layout">
+      <el-header class="auth-header">
+        <div class="auth-brand">
+          <div class="logo-avatar" aria-hidden="true">
+            <span class="cat-face">🐱</span>
+            <span class="sparkle sparkle-one">✦</span>
+            <span class="sparkle sparkle-two">✧</span>
+          </div>
+          <div class="auth-brand-copy">
+            <div class="auth-brand-name">{{ $t('header.brandName') }}</div>
+            <div class="auth-brand-sub">{{ $t('header.brandSub') }}</div>
+          </div>
         </div>
       </el-header>
-      <div class="login-person">
-        <img loading="lazy" alt="" src="@/assets/login/register-person.png" style="width: 100%;" />
-      </div>
-      <el-main style="position: relative;">
+      <el-main class="auth-main">
         <div class="login-box">
           <!-- 修改标题部分 -->
-          <div style="display: flex;align-items: center;gap: 20px;margin-bottom: 39px;padding: 0 30px;">
+          <div class="login-title-row">
             <img loading="lazy" alt="" src="@/assets/login/hi.png" style="width: 34px;height: 34px;" />
             <div class="login-text">{{ $t('register.title') }}</div>
             <div class="login-welcome">
