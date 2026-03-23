@@ -227,7 +227,12 @@ public class LoginController {
         config.put("mobileAreaList", list);
         config.put("beianIcpNum", sysParamsService.getValue(Constant.SysBaseParam.BEIAN_ICP_NUM.getValue(), true));
         config.put("beianGaNum", sysParamsService.getValue(Constant.SysBaseParam.BEIAN_GA_NUM.getValue(), true));
-        config.put("name", sysParamsService.getValue(Constant.SysBaseParam.SERVER_NAME.getValue(), true));
+        String serverName = sysParamsService.getValue(Constant.SysBaseParam.SERVER_NAME.getValue(), true);
+        if (StringUtils.isBlank(serverName) || "null".equalsIgnoreCase(serverName)
+                || "xiaozhi-esp32-server".equalsIgnoreCase(serverName)) {
+            serverName = "xiaomiao-server";
+        }
+        config.put("name", serverName);
 
         // SM2公钥
         String publicKey = sysParamsService.getValue(Constant.SM2_PUBLIC_KEY, true);

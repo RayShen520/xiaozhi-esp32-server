@@ -17,11 +17,11 @@
       <el-main class="auth-main">
         <div class="login-box" @keyup.enter="login">
           <div class="login-title-row">
-            <img loading="lazy" alt="" src="@/assets/login/hi.png" style="width: 34px; height: 34px" />
+            <img loading="lazy" alt="" src="@/assets/xiaozhi-logo.png" class="login-title-icon" />
             <div class="login-text">{{ $t("login.title") }}</div>
 
             <div class="login-welcome">
-              {{ $t("login.welcome") }}
+              欢迎回到小喵伙伴
             </div>
 
             <!-- 语言切换下拉菜单 -->
