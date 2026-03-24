@@ -1,3 +1,66 @@
+/* 移动端基础适配 */
+@media (max-width: 600px) {
+  html {
+    font-size: 15px !important;
+  }
+  body, #app {
+    padding: 0 !important;
+    margin: 0 !important;
+    background: var(--xr-soft-warm);
+  }
+  .main-wrapper, .content-panel, .el-card, .device-card {
+    border-radius: 12px !important;
+    box-shadow: none !important;
+    margin: 0 0.5rem !important;
+    padding: 0.5rem !important;
+  }
+  .onboarding-header, .header-logo, .header-right {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 0.5rem 0 !important;
+  }
+  .onboarding-body, .step-panel, .mode-selector, .mode-detail-panel {
+    padding: 0.5rem !important;
+    margin: 0 !important;
+  }
+  .mode-card {
+    min-width: 100px !important;
+    font-size: 1rem !important;
+    margin-bottom: 1rem !important;
+  }
+  .el-input, .el-button, .el-form-item {
+    font-size: 1rem !important;
+    width: 100% !important;
+    min-height: 40px !important;
+  }
+  .el-message-box, .el-dialog {
+    width: 90vw !important;
+    max-width: 95vw !important;
+    left: 5vw !important;
+    right: 5vw !important;
+  }
+  .progress-track {
+    height: 6px !important;
+    margin: 0.5rem 0 !important;
+  }
+  .step-icon {
+    font-size: 2.2rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .step-title, .step-desc {
+    font-size: 1.1rem !important;
+    text-align: center !important;
+  }
+  .account-pill {
+    flex-direction: row !important;
+    align-items: center !important;
+    font-size: 0.95rem !important;
+  }
+  .el-footer {
+    font-size: 0.9rem !important;
+    height: 28px !important;
+  }
+}
 // 覆盖 autofill 样式
 :root {
   --xr-primary: #8b7cf6;

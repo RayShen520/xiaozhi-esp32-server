@@ -2,6 +2,8 @@
   <div class="welcome">
     <HeaderBar />
 
+    <!-- 移除机器人图片（如有） -->
+
     <div class="operation-bar">
       <h2 class="page-title">{{ $t("modelConfig." + activeTab) }}</h2>
       <div class="action-group">
@@ -23,13 +25,12 @@
 
     <!-- 主体内容 -->
     <div class="main-wrapper">
-      <div class="content-panel">
-        <!-- 左侧导航 -->
+      <div class="content-panel no-bg">
+        <!-- 左侧导航（去除背景/装饰） -->
         <el-menu
           :default-active="activeTab"
           class="nav-panel"
           @select="handleMenuSelect"
-          style="background-size: cover; background-position: center"
         >
           <el-menu-item index="vad">
             <span class="menu-text">{{ $t("modelConfig.vad") }}</span>
@@ -638,6 +639,137 @@ export default {
 </script>
 
 <style scoped>
+
+/* 只定向覆盖左侧导航背景，绝不影响全局弹窗和遮罩 */
+.content-panel > .nav-panel,
+.content-panel.no-bg > .nav-panel,
+.content-panel > .el-menu,
+.content-panel.no-bg > .el-menu {
+  background: none !important;
+  background-image: none !important;
+  box-shadow: none !important;
+}
+.content-panel,
+.content-panel.no-bg {
+  background: none !important;
+  background-image: none !important;
+}
+.content-panel::before,
+.content-panel::after {
+  display: none !important;
+  content: none !important;
+}
+.welcome {
+  background: none !important;
+  background-image: none !important;
+}
+@media (max-width: 600px) {
+  .content-panel > .nav-panel,
+  .content-panel.no-bg > .nav-panel,
+  .content-panel > .el-menu,
+  .content-panel.no-bg > .el-menu {
+    background: none !important;
+    background-image: none !important;
+    box-shadow: none !important;
+  }
+  .content-panel,
+  .content-panel.no-bg {
+    background: none !important;
+    background-image: none !important;
+  }
+}
+/* 彻底移除左侧机器人背景和相关装饰 */
+.content-panel,
+.content-panel.no-bg,
+.content-panel[style],
+.nav-panel[style] {
+  background: none !important;
+  background-image: none !important;
+}
+.content-panel::before,
+.content-panel::after {
+  display: none !important;
+  content: none !important;
+}
+/* 彻底隐藏 welcome 区域内的机器人图片（如有） */
+.welcome img[src*="robot"],
+.welcome .robot-img,
+.welcome .header-robot,
+.welcome .robot-icon {
+  display: none !important;
+  width: 0 !important;
+  height: 0 !important;
+  visibility: hidden !important;
+}
+@media (max-width: 600px) {
+  .main-wrapper, .content-panel, .model-card {
+    padding: 0.5rem !important;
+    margin: 0 !important;
+    border-radius: 10px !important;
+    box-shadow: none !important;
+  }
+  .operation-bar {
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    padding: 0.5rem 0 !important;
+  }
+  .page-title {
+    font-size: 1.1rem !important;
+    margin-bottom: 0.5rem !important;
+  }
+  .action-group {
+    width: 100% !important;
+    margin-top: 0.5rem !important;
+    justify-content: flex-start !important;
+  }
+  .search-group {
+    width: 100% !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+  }
+  .search-input {
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+  .btn-search {
+    width: 100% !important;
+    margin-top: 0.5rem !important;
+  }
+  .nav-panel {
+    width: 100% !important;
+    min-width: 0 !important;
+    margin-bottom: 1rem !important;
+    display: flex !important;
+    flex-wrap: wrap !important;
+    justify-content: flex-start !important;
+  }
+  .nav-panel .el-menu-item {
+    min-width: 90px !important;
+    font-size: 0.95rem !important;
+    padding: 0.5rem !important;
+  }
+  .content-area {
+    padding: 0 !important;
+    overflow-x: auto !important;
+  }
+  .data-table {
+    font-size: 0.95rem !important;
+    max-width: 100vw !important;
+    overflow-x: auto !important;
+    min-width: 600px !important;
+  }
+  .el-table__body-wrapper {
+    max-height: 50vh !important;
+    overflow-y: auto !important;
+  }
+  .el-table__header-wrapper {
+    font-size: 0.95rem !important;
+  }
+  .el-button, .el-input, .el-switch {
+    font-size: 1rem !important;
+    min-height: 36px !important;
+  }
+}
 .el-switch {
   height: 23px;
 }
